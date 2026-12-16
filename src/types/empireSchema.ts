@@ -1,0 +1,1289 @@
+// Auto-generated from /home/user/uploads/Empire_Schema.sql (MS Access / MySQL schema).
+// Contains zero transactional rows — schema types only, ready for a live MySQL/REST API.
+
+export const EMPIRE_SCHEMA_TABLE_COUNT = 67;
+
+export const EMPIRE_SCHEMA_TABLES: readonly string[] = [
+  "ACGROUP",
+  "ATYPE",
+  "BANKREC",
+  "banks",
+  "BILLDET",
+  "BILLS",
+  "BILLS_einv",
+  "BILLS_lr",
+  "BILLS_lr_inw",
+  "BILLSLET",
+  "BUNDLES",
+  "CATALOGS",
+  "CATEGORY",
+  "CHALTRN",
+  "CITIES",
+  "CLOSSTOCK",
+  "CLOTHTYPE",
+  "COMPMST",
+  "CONFIG",
+  "COSTING",
+  "CUSTOMFORMS",
+  "CUTDET",
+  "DELETEDITEMS",
+  "DESSTOCK",
+  "FAS",
+  "FORMPERM",
+  "formsettings",
+  "GREYRET",
+  "HASTE",
+  "HOLIDAY",
+  "ITEMCONS",
+  "LABELS",
+  "LABELS11",
+  "logins",
+  "MARKET",
+  "MASTER",
+  "MILLREC",
+  "pack_cons",
+  "PACKING",
+  "Paste Errors",
+  "PINVTRN",
+  "PRINTREPORT",
+  "PURORD",
+  "QOPSTOCK",
+  "QUAL",
+  "QUICKREPORTS",
+  "rec_count",
+  "RECPAY",
+  "REPORTGROUPING",
+  "Reportoptions",
+  "REPORTQUERIES",
+  "RMKLIST",
+  "SAREEDES",
+  "SAREEDESORD",
+  "SCREENCOMP",
+  "SCREENLIST",
+  "SERIES",
+  "settings",
+  "TAXFORMDET",
+  "TAXFORMS",
+  "tds_adjust",
+  "TEMP_BILLTOT",
+  "TEMP_CHALTOT",
+  "TRANSPORTS",
+  "UDRS",
+  "updates_billdet",
+  "USERS"
+];
+
+export interface EmpireACGROUP {
+  gcode: string | null;
+  NAME: string | null;
+  CONTACT: string | null;
+  ADDRESS1: string | null;
+  ADDRESS2: string | null;
+  CITY1: string | null;
+  STATE1: string | null;
+  PHONE1: string | null;
+  PHONE2: string | null;
+  FAX1: string | null;
+  EMAIL: string | null;
+  MOBILE: string | null;
+  ATYPE: number | null;
+  TRANSPORT: string | null;
+  selectED: boolean | null;
+  DHARA: number | null;
+  CRDAYS: number | null;
+  qd: number | null;
+  PACKING: number | null;
+  dharaDAYS: number | null;
+  BC: number | null;
+  groupno: number | null;
+  CREATOR: string | null;
+  CREATETIME: string | null;
+  UPDATER: string | null;
+  UPDATETIME: string | null;
+  custtype: number | null;
+  clothtype: string | null;
+  market: string | null;
+  ADATIYA: string | null;
+  DRLIMIT: number | null;
+  CRLIMIT: number | null;
+  INCENTMODE: string | null;
+  PURDHARA: number | null;
+  BANKCHARGE: number | null;
+  STDCODE: string | null;
+  SHORTGROUPNAME: string | null;
+  PURRD: number | null;
+  SALERD: number | null;
+  SALEBC: number | null;
+  SCREENCOMP: string | null;
+  DRINTRATE: number | null;
+  CRINTRATE: number | null;
+  range: string | null;
+  division: string | null;
+  collectrate: string | null;
+  ADDRESS3: string | null;
+  OLDNAME: string | null;
+  commission: number | null;
+  commtype: number | null;
+  TDSRATE: number | null;
+  STATION: string | null;
+  PINNO: string | null;
+  FLASH_RMK: string | null;
+  MULTI_CONTACT: string | null;
+  DRLIMIT_DAYS: number | null;
+  PARTY_GRADE: string | null;
+  address4: string | null;
+}
+
+export interface EmpireATYPE {
+  ATYPE: number | null;
+  NAME: string | null;
+  LETTER: string | null;
+  TRIALside: string | null;
+  BALSHEET: string | null;
+  TRIALPOS: number | null;
+  PL: string | null;
+  TRADING: string | null;
+  SECURITYLEVEL: number | null;
+  MAJORACTYPE: string | null;
+  CREATOR: string | null;
+  CREATETIME: string | null;
+  UPDATER: string | null;
+  UPDATETIME: string | null;
+}
+
+export interface EmpireBANKREC {
+  CNO: number | null;
+  TYPE: string | null;
+  CODE: string | null;
+  DATE: string | null;
+  DOCNO: string | null;
+  OTHERDATE: string | null;
+  OTHERCODE: string | null;
+  PAGENO: number | null;
+  PAYMENT: number | null;
+  RECEIPT: number | null;
+  RUNBAL: number | null;
+  UPDATER: string | null;
+  UPDATETIME: string | null;
+  REFCODE: string | null;
+  recondate: string | null;
+  VNO: number | null;
+  SLIPNO: string | null;
+  grcode: string | null;
+  bill_cno: number | null;
+  bill_type: string | null;
+  bill_vno: number | null;
+  otheramt: number | null;
+  commission: number | null;
+  commamt: number | null;
+  RMK: string | null;
+  OTHERRMK: string | null;
+}
+
+export interface Empirebanks {
+  cno: number | null;
+  BANK: string | null;
+  ACNO: string | null;
+  seriescode: number | null;
+  RECONBALANCE: number | null;
+  id: number | null;
+  chqseries: string | null;
+  fromdate: string | null;
+  todate: string | null;
+  internet_key: string | null;
+}
+
+export interface EmpireBILLDET {
+  CNO: number | null;
+  TYPE: string | null;
+  VNO: number | null;
+  SRNO: number | null;
+  PACK: string | null;
+  qual: string | null;
+  RATE: number | null;
+  MTS: number | null;
+  CUT: number | null;
+  PCS: number | null;
+  UNIT: string | null;
+  AMT: number | null;
+  DETAILS: string | null;
+  LESSFOLD: number | null;
+  discamt: number | null;
+  CREATOR: string | null;
+  CREATETIME: string | null;
+  UPDATER: string | null;
+  UPDATETIME: string | null;
+  ORDSRNO: number | null;
+  orderno: number | null;
+  AVG_WT: number | null;
+  WT_LESS: number | null;
+  CATEGORY: string | null;
+  BASEQUAL: string | null;
+  screencomp: string | null;
+  altqual: string | null;
+  CHECKPCS: number | null;
+  CLOSED: string | null;
+  ORDTYPE: string | null;
+  ORDBILL: string | null;
+  REFPTY: string | null;
+  ORDCNO: number | null;
+  SEC_PCS1: number | null;
+  SEC_PCS2: number | null;
+  LOST_PCS: number | null;
+  EXTRA_QTY: number | null;
+  DETVATRATE: number | null;
+  DETVATAMT: number | null;
+  TRACK_BILL: string | null;
+  TRACK_CNO: number | null;
+  TRACK_TYPE: string | null;
+  TRACK_VNO: number | null;
+  TRACK_SRNO: number | null;
+  STAGE_BILL: string | null;
+  STAGE_CNO: number | null;
+  STAGE_TYPE: string | null;
+  STAGE_VNO: number | null;
+  STAGE_SRNO: number | null;
+  ADJUST_CNO: number | null;
+  ADJUST_TYPE: string | null;
+  ADJUST_VNO: number | null;
+  ADJUST_BILL: string | null;
+  WASH_PCS: number | null;
+  ALTER_PCS: number | null;
+  RF_PCS: number | null;
+  JOB_LESS_PCS: number | null;
+  WASH_RATE: number | null;
+  ALTER_RATE: number | null;
+  JOB_LESS_RATE: number | null;
+  SAREE_RATE: number | null;
+  STAGE_FINAL: boolean | null;
+  LACE_PCS: number | null;
+  NO_LINES: number | null;
+  DETADD_VATRATE: number | null;
+  DETADD_VATAMT: number | null;
+  DISC_RATE: number | null;
+  RANGE: string | null;
+  EXTRA_CUT: number | null;
+  TP_PCS: number | null;
+  LINK_SRNO: number | null;
+  TARGET_CUT: number | null;
+  TARGET_PCS: number | null;
+  WORK_TYPE: string | null;
+  TEMP_STOCK: number | null;
+  DETRD: number | null;
+  DETRD_AMT: number | null;
+  DET_CASENO: string | null;
+  DET_PARCELS: number | null;
+  hsn_code: string | null;
+}
+
+export interface EmpireBILLS {
+  CNO: number | null;
+  TYPE: string | null;
+  VNO: number | null;
+  othervno: number | null;
+  otherbill: string | null;
+  letterno: number | null;
+  LETTERDATE: string | null;
+  code: string | null;
+  cCODE: string | null;
+  ADAT: number | null;
+  PAYDAYS: number | null;
+  BILL: string | null;
+  DATE: string | null;
+  CHALLAN: string | null;
+  RRNO: string | null;
+  RRDATE: string | null;
+  WEIGHT: number | null;
+  FREIGHT: number | null;
+  CASENO: string | null;
+  PLACE: string | null;
+  TRANSPORT: string | null;
+  BILLAMT: number | null;
+  TOTMTS: number | null;
+  TOTPCS: number | null;
+  COUNTER: string | null;
+  CHECKER: string | null;
+  REC_AMT: number | null;
+  DISCOUNT: number | null;
+  OTH_LESS: number | null;
+  RD_AMT: number | null;
+  claims: number | null;
+  SWTS_AMT: number | null;
+  DDCOMM: number | null;
+  ADD_AMT: number | null;
+  PART: string | null;
+  WT_LESS: number | null;
+  WT_LESSRATE: number | null;
+  WT_LESSAMT: number | null;
+  finalamt: number | null;
+  paid: string | null;
+  RMK: string | null;
+  GRACEDAYS: number | null;
+  FROMPUR: number | null;
+  SELECTED: boolean | null;
+  grossamt: number | null;
+  billdis: number | null;
+  TALLY: boolean | null;
+  CREATOR: string | null;
+  CREATETIME: string | null;
+  UPDATER: string | null;
+  UPDATETIME: string | null;
+  SENTFROM: string | null;
+  BCODE: string | null;
+  PARCELS: number | null;
+  PAYCHQ: string | null;
+  PAYDATE: string | null;
+  foldamt: number | null;
+  CENVATAMT: number | null;
+  add_oth2: number | null;
+  ORDERNO: number | null;
+  haste: string | null;
+  WT_LESSBASE: number | null;
+  TDSRATE: number | null;
+  TDSAMT: number | null;
+  QUAL: string | null;
+  AVG_WT: number | null;
+  RATE: number | null;
+  discamt: number | null;
+  LESSADD1qty: number | null;
+  LESSADD2qty: number | null;
+  LESSADD3qty: number | null;
+  LESSADD1RMK: string | null;
+  LESSADD2RMK: string | null;
+  LESSADD3RMK: string | null;
+  LESSADD1RATE: number | null;
+  LESSADD2RATE: number | null;
+  LESSADD3RATE: number | null;
+  LESSADD1AMT: number | null;
+  LESSADD2AMT: number | null;
+  LESSADD3AMT: number | null;
+  jvtype: string | null;
+  jvno: number | null;
+  TDSDATE: string | null;
+  SCREENSERIES: string | null;
+  OTHERTYPE: string | null;
+  DISPUTE: string | null;
+  DISPUTEAMT: number | null;
+  DISPUTERMK: string | null;
+  GREYCUT: number | null;
+  LEDGERRMK: string | null;
+  COMMPER: number | null;
+  COMMAMT: number | null;
+  COMMDATE: string | null;
+  commvno: number | null;
+  SENTMTS: number | null;
+  VATRATE: number | null;
+  VATAMT: number | null;
+  NEW_YR_REC_AMT: number | null;
+  ADD_VATRATE: number | null;
+  ADD_VATAMT: number | null;
+  CARTON_TYPE: string | null;
+  RD_RATE: number | null;
+  PUR_TYPE2: string | null;
+  grade_type: number | null;
+  CASE_OPEN_DATE: string | null;
+  RATE_TYPE: number | null;
+  GODOWN_NAME: string | null;
+  GP_DATE: string | null;
+  GP_PERSON: string | null;
+  GP_NO: string | null;
+  PARTYSRNO: number | null;
+  GRPEND_AMT: number | null;
+  RD_AMT_EST: number | null;
+  ADD_RATE: number | null;
+  KG_MTS: number | null;
+  KG_RATE: number | null;
+  ack_date: string | null;
+  COMM_LESS_RATE: number | null;
+  COMM_LESS_AMT: number | null;
+  SCHEME_RATE: number | null;
+  SCHEME_AMT: number | null;
+  BILLS_HSN_CODE: string | null;
+  STATE_CODE: string | null;
+  TDS_CODE: string | null;
+  EWB_NO: string | null;
+  vehicle_NO: string | null;
+  recondate_2a: string | null;
+  month_3b: number | null;
+  IRN: string | null;
+}
+
+export interface EmpireBILLS_einv {
+  CNO: number | null;
+  TYPE: string | null;
+  VNO: number | null;
+  ack_no: string | null;
+  ack_DATE: string | null;
+  irn: string | null;
+  ewb_no: string | null;
+  ewb_date: string | null;
+  qrcode1: string | null;
+  qrcode2: string | null;
+  qrcode3: string | null;
+  qrcode4: string | null;
+  qrcode5: string | null;
+  qrcode6: string | null;
+  qrcode_path: string | null;
+  mailed: number | null;
+}
+
+export interface EmpireBILLS_lr {
+  CNO: number | null;
+  TYPE: string | null;
+  VNO: number | null;
+  code: string | null;
+  BILL: string | null;
+  DATE: string | null;
+  RRNO: string | null;
+  RRDATE: string | null;
+  WEIGHT: number | null;
+  FREIGHT: number | null;
+  CASENO: string | null;
+  PLACE: string | null;
+  TRANSPORT: string | null;
+  TOTMTS: number | null;
+  TOTPCS: number | null;
+  paid: string | null;
+  RMK: string | null;
+  SELECTED: boolean | null;
+  grossamt: number | null;
+  CREATOR: string | null;
+  CREATETIME: string | null;
+  UPDATER: string | null;
+  UPDATETIME: string | null;
+  BCODE: string | null;
+  PARCELS: number | null;
+  haste: string | null;
+  QUAL: string | null;
+  AVG_WT: number | null;
+  RATE: number | null;
+  GREYCUT: number | null;
+  GODOWN_NAME: string | null;
+  GP_DATE: string | null;
+  GP_PERSON: string | null;
+  GP_NO: string | null;
+}
+
+export interface EmpireCOMPMST {
+  CNO: number | null;
+  FIRM: string | null;
+  NAME: string | null;
+  ADDRESS1: string | null;
+  ADDRESS2: string | null;
+  CITY1: string | null;
+  ADDRESS3: string | null;
+  ADDRESS4: string | null;
+  STATE1: string | null;
+  PHONE1: string | null;
+  PHONE3: string | null;
+  PHONE4: string | null;
+  PHONE2: string | null;
+  MOBILE: string | null;
+  FAX1: string | null;
+  EMAIL: string | null;
+  COgrp: string | null;
+  SHORTNAME: string | null;
+  CREATOR: string | null;
+  CREATETIME: string | null;
+  UPDATER: string | null;
+  UPDATETIME: string | null;
+  DIRECT: number | null;
+  id: number | null;
+  PANNO: string | null;
+  WARD: string | null;
+  cstno: string | null;
+  gstno: string | null;
+  excisereg: string | null;
+  DIVISION: string | null;
+  RANGE: string | null;
+  COLLECTRATE: string | null;
+  cstdate: string | null;
+  gstdate: string | null;
+  COMPANYTYPE: string | null;
+  lockOLDYEAR: boolean | null;
+  TDS_ACNO: string | null;
+  MULTI_MILL_CHALLAN: number | null;
+  OTHERRMK: string | null;
+  CEN_EXCISEREG: string | null;
+  OLD_BILLS_JV_DATE: string | null;
+  TDS_ACKS: string | null;
+  SECURITYLEVEL: number | null;
+  RETURN_DATE1: string | null;
+  RETURN_DATE2: string | null;
+  RETURN_DATE3: string | null;
+  RETURN_DATE4: string | null;
+  ins_policy: string | null;
+  CIN_NO: string | null;
+  COMPANY_GSTIN: string | null;
+  CPINNO: string | null;
+  tcs_applicable: string | null;
+  einv_id: number | null;
+  einv_user: string | null;
+  einv_pwd: string | null;
+  C_MSME_NO: string | null;
+  C_MSME_TYPE: string | null;
+  SIGN_IMAGE_PATH: string | null;
+}
+
+export interface EmpireCONFIG {
+  INTYEARDAYS: number | null;
+  INTDAYSEXTRA: number | null;
+  DRINTRATE: number | null;
+  CRINTRATE: number | null;
+  BCINEND: boolean | null;
+  STARTDATE: string | null;
+  ENDDATE: string | null;
+  GRDEDUCTED: boolean | null;
+  CLEARTRANSFER: boolean | null;
+  softwaretype: string | null;
+  order_PROCESSING: boolean | null;
+  APPICON: string | null;
+  APPTITLE: string | null;
+  SALERECBILLFINAL: boolean | null;
+  SALEBILLNAME: string | null;
+  ledgerrmk: boolean | null;
+  PAYSLIPPCS: boolean | null;
+  SLIPNOAUTO: boolean | null;
+  MT_LESSBASE: number | null;
+  WT_LESSBASE: number | null;
+  DESPNOCARDNOSAME: boolean | null;
+  ONLINEBACKENDPATH: string | null;
+  DUPLICATECHQ: boolean | null;
+  ONLINEBILL: boolean | null;
+  ONLINEPAYSLIP: boolean | null;
+  autodhara: boolean | null;
+  rdledgerbalbf: boolean | null;
+  OUTSTANDRUNBAL: boolean | null;
+  autoaddgroup: boolean | null;
+  DISCOUNTAUTOCALC: boolean | null;
+  USEGODOWNSTOCK: boolean | null;
+  SalesBillIsChallan: boolean | null;
+  Paidbillchange: boolean | null;
+  turnsoundoff: boolean | null;
+  confirm_BEFORE_edit: boolean | null;
+  fullpagechallan: boolean | null;
+  NAMEbasedsystem: boolean | null;
+  ALLOW_COMPANY_NAME_CHANGE: boolean | null;
+  MILLREC_TAKAWISE: boolean | null;
+  STOCK_VALUE_MANUAL: boolean | null;
+  GR_POSITIVE: boolean | null;
+  REPEAT_ITEM_NAME: boolean | null;
+  CHALLANNAME: string | null;
+  act_cut_system: boolean | null;
+  ONLINE_JOBCARD_PRINTING: boolean | null;
+  OTHER_BE_PATH: string | null;
+  MERGE_OTHER_BE: boolean | null;
+  OPEN_MASTERS_IN_OTHER_BE: boolean | null;
+  TYPE_WISE_CUSTOMISATION: boolean | null;
+  LAST_BACKUP_TIME: string | null;
+  AUTO_BACKUP_INTERVAL: number | null;
+  SUBSOFTWARETYPE: string | null;
+  disable_windows_in_taskbar: boolean | null;
+  CURTIME: string | null;
+  ONLINE_CHALLAN_RATE_CONFIRM: boolean | null;
+  DETAILS_IN_SALEBILL: boolean | null;
+  ATYPE_BASED_SECURITY: boolean | null;
+  taka_wise_grey_purchase: boolean | null;
+  RECCARDNO_CUTCARDNO_SAME: boolean | null;
+  ASK_GROUPOPTIONS2: boolean | null;
+  CUT_IN_LABEL: boolean | null;
+  DEFAULT_PAGE_WIDTH: number | null;
+  DEFAULT_PAGE_LENGTH: number | null;
+  SHOW_VNO_IN_CASH: boolean | null;
+  FREEZE_TALLY_ENTRY: boolean | null;
+  TXT_BASED_PRINT: boolean | null;
+  FREEZE_ENTRY_DATE: string | null;
+  GREY_SALES_MIXED: boolean | null;
+  OLD_PRINTER: boolean | null;
+  GREY_REC_ON_RRDATE: boolean | null;
+  EACH_REPORT_CUSTOMFORMS: boolean | null;
+  AVOID_LEAVEGAP: boolean | null;
+  ONLY_BIG_PRINTERS: boolean | null;
+  deleteditems_after_hrs: number | null;
+  disable_audit_trail: boolean | null;
+  SEC_LOST_SAME_LINE: boolean | null;
+  MAINTAIN_CANCELLED_AC: boolean | null;
+  HIDE_ALL_VNOS: boolean | null;
+  auto_compact_warn: boolean | null;
+  CHECK_LIMIT_OF_GROUP: boolean | null;
+  TDS_ON_NET: boolean | null;
+  DEFAULT_BACKUP_PATH: string | null;
+  RESOLUTION_WISE_RESIZING: boolean | null;
+  GREY_FINANCE_DET: boolean | null;
+  ONLINE_CHEQUE_PRINTING: boolean | null;
+  LAST_COMPACT_TIME: string | null;
+  DISABLE_UNLINKED_MILL_CHALLAN: boolean | null;
+  LAST_BACKUP_FILE: string | null;
+  LAST_MAINTAIN_TIME: string | null;
+  DOS2USB_LICENSE: string | null;
+  MILL_WISE_PRICELIST_TP: boolean | null;
+  DISABLE_FAST_NEWNOS: boolean | null;
+  MILL_CHALLAN_MTS_WISE: boolean | null;
+  SLIPNO_NUMERIC: boolean | null;
+  FREEZE_TDS_DATE: string | null;
+  BANK_SLIP_FULL_PAGE: boolean | null;
+  SHOW_GRP_CHAL: boolean | null;
+  SCREENS_GRP_WISE: boolean | null;
+  DHARADEFN: boolean | null;
+  PACKING_ITEM_WISE: boolean | null;
+  NET_RATE_SYSTEM: boolean | null;
+  FOLDLESSINGROSS: boolean | null;
+  RD_OPT_AUTO: boolean | null;
+  SALERECWARNGRAMOUNT: boolean | null;
+  MULTI_CHQ_PAYMENT: boolean | null;
+  CR_NOTE_IN_OUTSTANDING: boolean | null;
+  FLASH_RMK_BILLING: boolean | null;
+  LINING_IN_BILLS: boolean | null;
+  DISALLOW_PARTY_CHANGE_IN_RECEIPTS: boolean | null;
+  HEAD_WISE_VATAV_JV: boolean | null;
+  PRINT_HTML: boolean | null;
+  SERVER_VERSION_DATE: string | null;
+  SERVER_VERSION_PATH: string | null;
+  disable_shading: boolean | null;
+  FOLD_MTS_SEPARATE: boolean | null;
+  WEIGHT_IN_MILL_CHALLAN: boolean | null;
+  LR_DETAILS_IN_GREY_PUR: boolean | null;
+  TOP_MARGIN_0: boolean | null;
+  no_vat_b4: boolean | null;
+  NO_VAT_B4_GST: boolean | null;
+  OLD_SALEBILLNAME: string | null;
+  BLOCK_OLD_VERSIONS_UPTO_DATE: string | null;
+  GST_ENABLE_DATE: string | null;
+  GST_ENABLED: boolean | null;
+  less_dhara_addless: boolean | null;
+  VAT_ROUNDOFF: boolean | null;
+  EMB_FILTER_ITEM_LISTS: boolean | null;
+  gstin_url: string | null;
+  PAYMENT_SLIP_USERDEFINED_NEW: boolean | null;
+  detailed_audit_trail: number | null;
+  qrcode_path: string | null;
+  unreconciled_tfr_2b: boolean | null;
+  DEX_qrcode_left: number | null;
+  DEX_QRCODE_TOP: number | null;
+  qrcode_gen_cloud: boolean | null;
+  DISABLE_AUTO_QRCODE: boolean | null;
+  DEX_DEFAULT_TOP: number | null;
+  groupno: string | null;
+  purchase_comm_type: string | null;
+  AUTO_pay_remind_INTErval: number | null;
+  last_pay_remind_time: string | null;
+  MSME_NO_salebill: boolean | null;
+  wa_url: string | null;
+  einv_subdomain: boolean | null;
+}
+
+export interface EmpireCUTDET {
+  CNO: number | null;
+  TYPE: string | null;
+  CUTCARDNO: number | null;
+  reccardno: number | null;
+  CARDNO: number | null;
+  lot: string | null;
+  DESPNO: number | null;
+  DESIGNNO: string | null;
+  RPCS: number | null;
+  RMTS: number | null;
+  RWASTAGE: number | null;
+  CPCS: number | null;
+  CCUT: number | null;
+  CMTS: number | null;
+  CUTDATE: string | null;
+  JOBRATE: number | null;
+  OUTCUT1: number | null;
+  OUTCUT2: number | null;
+  FENT: number | null;
+  SECONDS: number | null;
+  SCREEN: string | null;
+  WPCS: number | null;
+  WMTS: number | null;
+  GREYQUAL: string | null;
+  AVG_WT: number | null;
+  RATE: number | null;
+  CREATOR: string | null;
+  CREATETIME: string | null;
+  UPDATER: string | null;
+  UPDATETIME: string | null;
+  MILL: string | null;
+  RMK: string | null;
+  WCHAL: string | null;
+  WCHDAT: string | null;
+  WEAVER: string | null;
+  RDATE: string | null;
+  CATEGORY: string | null;
+  SHADE: string | null;
+  PVNO: number | null;
+  SELL1: number | null;
+  DDATE: string | null;
+  OUTCUT1_RATE: number | null;
+  OUTCUT2_RATE: number | null;
+  SECONDS_RATE: number | null;
+  FENT_RATE: number | null;
+  TOT_SAREE_WT: number | null;
+  WT_SAREES: number | null;
+  OUTCUT3: number | null;
+  OUTCUT4: number | null;
+  OUTCUT: number | null;
+  ADD_OTH1: number | null;
+  ADD_OTH2: number | null;
+  GREY_DISC: number | null;
+  MILL_DISC: number | null;
+  FENT_WT: number | null;
+  DHARA: number | null;
+  PACKADD: number | null;
+  DISPUTE: string | null;
+  DESPNO_CHR: string | null;
+  is_approx: boolean | null;
+  PAID: string | null;
+  PATH: string | null;
+  NO_COLOURS: number | null;
+  FOLD_DIFF_MTS: number | null;
+  MULTI_CUTCARDNO: number | null;
+  GODOWN_NAME: string | null;
+  CHALTRN_CPCS: number | null;
+  EXTRA_CPCS: number | null;
+  used_in_tp_RMTS: number | null;
+  ROW_COLUMN: string | null;
+  GODOWN_TRANSFER: boolean | null;
+  closed: string | null;
+  UNLINKED_OUT_PCS: number | null;
+  cutter_name: string | null;
+  MULTI_CNO: number | null;
+  MULTI_TYPE: string | null;
+  MULTI_VNO: number | null;
+}
+
+export interface EmpireDESSTOCK {
+  CNO: number | null;
+  DESIGNNO: string | null;
+  OPSTOCKF: number | null;
+  screen: string | null;
+  costing: number | null;
+  STOCKVALUE: number | null;
+  DATE: string | null;
+  MILL: string | null;
+  SHADE: string | null;
+  CATEGORY: string | null;
+  CUT: number | null;
+  SELL1: number | null;
+  PAID: string | null;
+  CREATOR: string | null;
+  CREATETIME: string | null;
+  UPDATER: string | null;
+  UPDATETIME: string | null;
+  PATH: string | null;
+  TEMP_PATH: string | null;
+  CPCS: number | null;
+  SECONDS: number | null;
+  STOCKTYPE: string | null;
+  OPSTOCKQTY: number | null;
+  NO_COLOURS: number | null;
+  SELECTED: boolean | null;
+  TEMP_DESIGNNO: string | null;
+  GODOWN_NAME: string | null;
+  UNIT: string | null;
+  ROW_COLUMN: string | null;
+}
+
+export interface EmpireFAS {
+  CNO: number | null;
+  TYPE: string | null;
+  VNO: number | null;
+  SRNO: number | null;
+  code: string | null;
+  DATE: string | null;
+  CRAMT: number | null;
+  DRAMT: number | null;
+  RMK: string | null;
+  OTHERDATE: string | null;
+  refcode: string | null;
+  OTHERCODE: string | null;
+  RUNBAL: number | null;
+  BILLTYPE: string | null;
+  BILLNO: string | null;
+  DOCNO: string | null;
+  CREATOR: string | null;
+  CREATETIME: string | null;
+  UPDATER: string | null;
+  UPDATETIME: string | null;
+  slipno: string | null;
+  PAGENO: number | null;
+  grCODE: string | null;
+  ISGR: boolean | null;
+  MUDAT: number | null;
+  CLEARSTATUS: string | null;
+  otherrmk: string | null;
+  recondate: string | null;
+  SELECTED: boolean | null;
+  TALLY: boolean | null;
+  OTHERAMT: number | null;
+  OTHERSTATUS: string | null;
+  CASHRET: number | null;
+  VNO_CHR: string | null;
+  grade_type: number | null;
+  returnchq: boolean | null;
+  int_dispute: string | null;
+  commission: number | null;
+  commamt: number | null;
+  recdate: string | null;
+  BILL_CNO: number | null;
+  BILL_TYPE: string | null;
+  BILL_VNO: number | null;
+}
+
+export interface EmpireFORMPERM {
+  FORMNAME: string | null;
+  OPENLEVEL: number | null;
+  CHANGELEVEL: number | null;
+  DELETELEVEL: number | null;
+  INSERTLEVEL: number | null;
+  TABLELEVEL: number | null;
+  CHANGEPWD: string | null;
+  DELETEPWD: string | null;
+  CHANGEPWDLEVEL: number | null;
+  DELETEPWDLEVEL: number | null;
+  CUSTOMFORMS: boolean | null;
+  CAPTION: string | null;
+  subformNAME: string | null;
+  OPEN_USERS: string | null;
+  CHANGE_USERS: string | null;
+  DELETE_USERS: string | null;
+  INSERT_USERS: string | null;
+  main_source: string | null;
+  sub_source: string | null;
+  DETAIL_TOP: number | null;
+  FOOTER_TOP: number | null;
+  TOT_AFTER_DETAIL: boolean | null;
+  total_width: number | null;
+  total_height: number | null;
+  PAGE_HEIGHT: number | null;
+  SRNO_WIDTH: number | null;
+  REPORT_HEIGHT: number | null;
+  DETAIL_FONTNAME: string | null;
+  DETAIL_LINE1: string | null;
+  DETAIL_LINE2: string | null;
+  LEAVEGAP: number | null;
+  ORDERBY: string | null;
+  DETAIL_LINE1CONT: string | null;
+  DETAIL_LINE3: string | null;
+  ORIENTATION_PL: number | null;
+  IMAGE_PATH: string | null;
+  IMAGE_left: number | null;
+  IMAGE_top: number | null;
+  IMAGE_height: number | null;
+  IMAGE_width: number | null;
+}
+
+export interface EmpireMASTER {
+  code: string | null;
+  NEWCODE: string | null;
+  NAME: string | null;
+  ADDRESS1: string | null;
+  ADDRESS2: string | null;
+  CITY1: string | null;
+  STATE1: string | null;
+  PHONE1: string | null;
+  PHONE2: string | null;
+  FAX1: string | null;
+  EMAIL: string | null;
+  MOBILE: string | null;
+  GCODE: string | null;
+  ATYPE: number | null;
+  TRANSPORT: string | null;
+  selectED: boolean | null;
+  PNRNO: string | null;
+  qd: number | null;
+  dhara: number | null;
+  crdays: number | null;
+  PACKING: number | null;
+  dharaDAYS: number | null;
+  bc: number | null;
+  fromsys: boolean | null;
+  custtype: number | null;
+  CREATOR: string | null;
+  CREATETIME: string | null;
+  UPDATER: string | null;
+  UPDATETIME: string | null;
+  clothtype: string | null;
+  market: string | null;
+  ADATIYA: string | null;
+  PURDHARA: number | null;
+  bankcharge: number | null;
+  STDCODE: string | null;
+  SALEBC: number | null;
+  SCREENCOMP: string | null;
+  DRINTRATE: number | null;
+  CRINTRATE: number | null;
+  range: string | null;
+  division: string | null;
+  collectrate: string | null;
+  excisereg: string | null;
+  CSTNO: string | null;
+  GSTNO: string | null;
+  ADDRESS3: string | null;
+  commission: number | null;
+  commtype: number | null;
+  CONTACT: string | null;
+  TDSRATE: number | null;
+  STATION: string | null;
+  PINNO: string | null;
+  companytype: string | null;
+  DRLIMIT: number | null;
+  CRLIMIT: number | null;
+  FLASH_RMK: string | null;
+  MULTI_CONTACT: string | null;
+  ADDRESS4: string | null;
+  DRLIMIT_DAYS: number | null;
+  bank_acno: string | null;
+  bank_name: string | null;
+  bank_code: string | null;
+  PARTY_GRADE: string | null;
+  cust_ins_policy: string | null;
+  TDS_JOB_LIMIT: number | null;
+  gstin: string | null;
+  distance: number | null;
+  PARTY_MU_PER: number | null;
+  MSME_NO: string | null;
+  MSME_TYPE: string | null;
+  MSME_PATH: string | null;
+  prev_MSME_TYPE: string | null;
+  MSME_date: string | null;
+}
+
+export interface EmpireMILLREC {
+  CNO: number | null;
+  TYPE: string | null;
+  VNO: number | null;
+  CARDNO: number | null;
+  RECRMK: string | null;
+  SAREEDES: number | null;
+  RPCS: number | null;
+  RMTS: number | null;
+  RWASTAGE: number | null;
+  CPCS: number | null;
+  CCUT: number | null;
+  CMTS: number | null;
+  CUTDATE: string | null;
+  JOBRATE: number | null;
+  OUTCUT1: number | null;
+  OUTCUT2: number | null;
+  FENT: number | null;
+  SECONDS: number | null;
+  SCREEN: string | null;
+  WPCS: number | null;
+  WMTS: number | null;
+  CENVATAMT: number | null;
+  lot: string | null;
+  DESPNO: number | null;
+  GREYQUAL: string | null;
+  AVG_WT: number | null;
+  RATE: number | null;
+  SRNO: number | null;
+  CREATOR: string | null;
+  CREATETIME: string | null;
+  UPDATER: string | null;
+  UPDATETIME: string | null;
+  DISPUTE: string | null;
+  RECCARDNO: number | null;
+  DESPNO_CHR: string | null;
+  PROCESSTYPE: string | null;
+  MILL_CODE: string | null;
+  ACT_JOBRATE: number | null;
+  PRINT_STYLE: string | null;
+  chalno: string | null;
+  chaldate: string | null;
+  JOBRATE_PCS: number | null;
+  lessfold: number | null;
+  DET_PARCELS: number | null;
+  fold_rmts: number | null;
+  CLOSED_UNCUT: string | null;
+}
+
+export interface EmpirePINVTRN {
+  CNO: number | null;
+  TYPE: string | null;
+  VNO: number | null;
+  CARDNO: number | null;
+  WEAVER: string | null;
+  WCHAL: string | null;
+  WCHDAT: string | null;
+  PURRATE: number | null;
+  WT_LESS: number | null;
+  MT_LESS: number | null;
+  WMTS: number | null;
+  WRMK: string | null;
+  CHECKER: string | null;
+  WPCS: number | null;
+  MILL: string | null;
+  DESPNO: number | null;
+  DDATE: string | null;
+  DRMK: string | null;
+  LOT: string | null;
+  ORDERNO: number | null;
+  RPCS: number | null;
+  RMTS: number | null;
+  DESIGN: string | null;
+  PMTS: number | null;
+  PENDMTS: number | null;
+  CENVATAMT: number | null;
+  MASTER: string | null;
+  CREATOR: string | null;
+  CREATETIME: string | null;
+  UPDATER: string | null;
+  UPDATETIME: string | null;
+  BED: number | null;
+  AED: number | null;
+  BEDRATE: number | null;
+  AEDRATE: number | null;
+  QUAL: string | null;
+  AVG_WT: number | null;
+  RATE: number | null;
+  BROKER_CODE: string | null;
+  GREYCUT: number | null;
+  CLOSED: string | null;
+  DESPNO_CHR: string | null;
+  PROCESSTYPE: string | null;
+  PROGRAMTYPE: string | null;
+  EXPECT_SHORTAGE: number | null;
+  EXPECT_CUT: number | null;
+  PROGRAMNO: number | null;
+  BATCH_COMPLETE: number | null;
+  BATCH_SELECT: number | null;
+  RANGE: string | null;
+  PANNA: number | null;
+  GODOWN_CARDNO: number | null;
+  EWB_NO: string | null;
+  vehicle_NO: string | null;
+}
+
+export interface EmpirePURORD {
+  ORDERNO: number | null;
+  DATE: string | null;
+  gcode: string | null;
+  BCODE: string | null;
+  QUAL: string | null;
+  PCS: number | null;
+  RATE: number | null;
+  AVG_WT: number | null;
+  RMK: string | null;
+  CHECKER: string | null;
+  LASTDATE: string | null;
+  CHECKPCS: number | null;
+  DISC: number | null;
+  EXCRATE: number | null;
+  CREATOR: string | null;
+  CREATETIME: string | null;
+  UPDATER: string | null;
+  UPDATETIME: string | null;
+  LOTS: number | null;
+  pcs_per_lot: number | null;
+  cancelled: boolean | null;
+  GREYCUT: number | null;
+  PANNA: number | null;
+  MTS: number | null;
+  UNIT: string | null;
+  GRACEDAYS: number | null;
+  KG_MTS: number | null;
+  KG_RATE: number | null;
+  WEIGHT: number | null;
+  GODOWN_NAME: string | null;
+}
+
+export interface EmpireQUAL {
+  qcode: string | null;
+  NAME: string | null;
+  PACKING: string | null;
+  CUT: number | null;
+  pur1: number | null;
+  SELL1: number | null;
+  BASEQUAL: string | null;
+  SUPPLIER: string | null;
+  UNIT: string | null;
+  CLOTHTYPE: string | null;
+  ISBASEQUAL: string | null;
+  SCREENCOMP: string | null;
+  CREATOR: string | null;
+  CREATETIME: string | null;
+  UPDATER: string | null;
+  UPDATETIME: string | null;
+  newcode: number | null;
+  category: string | null;
+  MAINSCREEN: string | null;
+  avg_wt: number | null;
+  LESSFOLD: number | null;
+  BLOUSE: string | null;
+  selected: boolean | null;
+  ACT_CUT: number | null;
+  PACK_COST: number | null;
+  SECONDS_RATE: number | null;
+  OUTCUT_RATE: number | null;
+  itemsrno: string | null;
+  all_screens_same: boolean | null;
+  EXTRA_CUT: string | null;
+  EXTRA_QTY: number | null;
+  EXTRA_QTY2: number | null;
+  EXTRA_SELL1: number | null;
+  TEMPSELECT: boolean | null;
+  VATRATE: number | null;
+  EXPECT_SHORTAGE: number | null;
+  SELL2: number | null;
+  SELL3: number | null;
+  ADD_VATRATE: number | null;
+  GSTRATE: number | null;
+  hsn_code: string | null;
+  QUAL_PATH: string | null;
+  PCS_PER_SET: number | null;
+  EXTRA_RMK: string | null;
+}
+
+export interface EmpireRECPAY {
+  CNO: number | null;
+  RECTYPE: string | null;
+  RECVNO: number | null;
+  BILLTYPE: string | null;
+  BILLVNO: number | null;
+  SRNO: number | null;
+  AMT: number | null;
+  ACTAMT: number | null;
+  CREATOR: string | null;
+  CREATETIME: string | null;
+  UPDATER: string | null;
+  UPDATETIME: string | null;
+}
+
+export interface EmpireSERIES {
+  SERIESCODE: string | null;
+  SERIES: string | null;
+  acCODE: string | null;
+  autogen: number | null;
+  AUTOSRNO: number | null;
+  BILLING: boolean | null;
+  DISCOUNTJV: boolean | null;
+  BILLINGFORM: string | null;
+  updatefas: boolean | null;
+  STOCKTYPE: string | null;
+  excludeintgrace: number | null;
+  noseries: number | null;
+  discac: string | null;
+  BILLATYPE: number | null;
+  DESIGNNOS: boolean | null;
+  INTYPE: string | null;
+  OUTTYPE: string | null;
+  TDSRATE: number | null;
+  TDSAC: string | null;
+  STOCK_EFFECT: number | null;
+  COMPULSORy_LINK: boolean | null;
+  CREATOR: string | null;
+  CREATETIME: string | null;
+  UPDATER: string | null;
+  UPDATETIME: string | null;
+  openlevel: number | null;
+  changelevel: number | null;
+  deletelevel: number | null;
+  insertlevel: number | null;
+  OPEN_USERS: string | null;
+  CHANGE_USERS: string | null;
+  DELETE_USERS: string | null;
+  INSERT_USERS: string | null;
+  ALLOW_ALL_LIST: boolean | null;
+  MERGE_CNO_LINK: boolean | null;
+  SEC_LOST_SAME_LINE: boolean | null;
+  ONLINE_ENTRY: boolean | null;
+  VATRATE: number | null;
+  VATAC: string | null;
+  FULL_ENTRY_PICKUP: boolean | null;
+  STAGE_FINAL: boolean | null;
+  STAGE_GROUP: string | null;
+  STAGE_MAIN: string | null;
+  ADD_VATRATE: number | null;
+  STAGE_INCLUDE_COST: boolean | null;
+  PROD_ORDER_REQD: number | null;
+  BALE_IN: boolean | null;
+  BALE_OUT: boolean | null;
+  SCAN_path: string | null;
+  webcam_path: string | null;
+  UPDATES_BILLDET: boolean | null;
+  OLD_VATRATE: number | null;
+  OLD_ADD_VATRATE: number | null;
+  stop_old_year_discountjv: boolean | null;
+  ITC_TYPE: string | null;
+  DOC_TYPE: string | null;
+  OLD_VATAC: string | null;
+  bill_chr: string | null;
+  single_hsn_code: boolean | null;
+  default_hsn_code: string | null;
+  tcsac: string | null;
+  STAGE_SECONDS_ONLY: number | null;
+}
+
+export interface Empiresettings {
+  form: string | null;
+  control: string | null;
+  setting: string | null;
+  columnorder: number | null;
+  columnhidden: number | null;
+  columnwidth: number | null;
+  FIELDNAME: string | null;
+  datatype: number | null;
+  width: number | null;
+  caption: string | null;
+  decimal: number | null;
+  aggregate: string | null;
+  MULTIPLIER: string | null;
+  SECURITYLEVEL: number | null;
+  SUMMARYALSO: boolean | null;
+  HIDECOMMA: boolean | null;
+  TIMEALSO: string | null;
+  FIELDSIDE: number | null;
+  COLUMNVISIBLE: number | null;
+  CREATOR: string | null;
+  CREATETIME: string | null;
+  UPDATER: string | null;
+  UPDATETIME: string | null;
+}
+
+export interface EmpireTRANSPORTS {
+  TRANSPORT: string | null;
+  CONTACT: string | null;
+  PHONE1: string | null;
+  PHONE2: string | null;
+  MOBILE: string | null;
+  SELECTED: boolean | null;
+  TransportID_EWB: string | null;
+  Transport_MODE: string | null;
+}
+
+export interface EmpireUDRS {
+  FORM: string | null;
+  SETTING: string | null;
+  RMK: string | null;
+  REPORTFORM: string | null;
+  RECORDSOURCE: string | null;
+  TITLE: string | null;
+  MULTIPLIER: string | null;
+  SECURITYLEVEL: number | null;
+  SUMMARYONLY: boolean | null;
+  REPORTTYPE: number | null;
+  SUBTYPE: string | null;
+  FIXEDFILTER: string | null;
+  HIGHLIGHT_EXPR: string | null;
+  rmkfield: string | null;
+  USER_REPORT: boolean | null;
+  OPEN_USERS: string | null;
+  photo_field: string | null;
+}
+
+export interface EmpireUSERS {
+  USERNAME: string | null;
+  PASSWORD: string | null;
+  MENUSTYLE: boolean | null;
+  REPORTCHANGES: boolean | null;
+  RUNQUERY: boolean | null;
+  FORMCHANGES: boolean | null;
+  USERLEVEL: number | null;
+  TOOLBAR2: boolean | null;
+  COLORTHEME: string | null;
+  USER_KEY: string | null;
+  MILL_MASTER: string | null;
+  HIDE_CUSTOMISE_MENU: boolean | null;
+  GODOWN_NAME: string | null;
+}

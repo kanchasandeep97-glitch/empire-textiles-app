@@ -14,8 +14,27 @@ import {
   StockDesign,
 } from '../types';
 
-export const FIRMS = ['Empire Textiles', 'Empire Mills Surat', 'Empire Silk House'];
+import {
+  EMPIRE_BANK_ACCOUNTS,
+  EMPIRE_FIRM_CODES,
+  EMPIRE_FORMPERM,
+  EMPIRE_HSN_CODES,
+  EMPIRE_SERIES_CODES,
+  EMPIRE_SETTINGS_STATS,
+  EMPIRE_UDRS_REPORTS,
+  EmpireFormPerm,
+} from './empireMetadata';
+import { EMPIRE_SCHEMA_TABLE_COUNT } from '../types/empireSchema';
+
+// Real firm short codes extracted from TABLE: settings -> MERGED TRIAL BALANCE (SVT, SKT, STT).
+export const FIRMS = EMPIRE_FIRM_CODES.map((code) => `Empire · ${code}`);
 export const FINANCIAL_YEARS = ['2026-27', '2025-26', '2024-25'];
+
+// NOTE: Empire_Schema.sql contains 67 MySQL CREATE TABLE statements (DDL only, 0 INSERT rows).
+// Transactional lists below (PARTIES, SALES_BILLS, RECEIPTS, LEDGER_BY_PARTY, STOCK_DESIGNS,
+// DISPATCH_ITEMS) remain schema-aligned sample rows ready to connect to a live MySQL/REST API.
+// Real metadata (126 UDRS reports, 102 FORMPERM forms, 4 users, 3 firm codes, 4 banks,
+// 30 series codes, HSN 5407/5408) is loaded directly from ./empireMetadata.ts.
 
 export const PARTIES: Party[] = [
   {
@@ -804,66 +823,114 @@ export const DISPATCH_ITEMS: DispatchItem[] = [
   },
 ];
 
+// Helper matching MS Access FORMPERM semantics:
+// level 0 with no explicit user list = allowed; otherwise userLevel >= level OR user.code in list.
+export function checkFormPerm(
+  fp: EmpireFormPerm,
+  userCode: string,
+  userLevel: number,
+  action: 'open' | 'change' | 'delete' | 'insert',
+): boolean {
+  const code = userCode.toUpperCase();
+  const level =
+    action === 'open'
+      ? fp.openLevel
+      : action === 'change'
+        ? fp.changeLevel
+        : action === 'delete'
+          ? fp.deleteLevel
+          : fp.insertLevel;
+  const users =
+    action === 'open'
+      ? fp.openUsers
+      : action === 'change'
+        ? fp.changeUsers
+        : action === 'delete'
+          ? fp.deleteUsers
+          : fp.insertUsers;
+
+  if (action !== 'open' && !checkFormPerm(fp, userCode, userLevel, 'open')) {
+    return false;
+  }
+  if (users.includes(code)) return true;
+  if (level === 0) return users.length === 0;
+  return userLevel >= level;
+}
+
+// Key forms surfaced by default in Users & Permissions (includes all restricted FORMPERM rows).
+export const KEY_FORMPERM_NAMES: readonly string[] = [
+  'CONFIG',
+  'ATYPE',
+  'SERIES',
+  'ERRORCHECK',
+  'TEMPSETTINGS',
+  'SALEBILLTRN',
+  'SALEBILLNEW',
+  'SALEBILLVA',
+  'SALEBILLVARSHA',
+  'SALEBILLVF',
+  'SALEREC',
+  'MASTER',
+];
+
+function buildUserPermissions(userCode: string, userLevel: number) {
+  const lookup = new Map(EMPIRE_FORMPERM.map((f) => [f.formName.toUpperCase(), f]));
+  return KEY_FORMPERM_NAMES.map((fn) => lookup.get(fn))
+    .filter((fp): fp is EmpireFormPerm => !!fp)
+    .map((fp) => ({
+      form: fp.caption || fp.formName,
+      open: checkFormPerm(fp, userCode, userLevel, 'open'),
+      change: checkFormPerm(fp, userCode, userLevel, 'change'),
+      delete: checkFormPerm(fp, userCode, userLevel, 'delete'),
+      add: checkFormPerm(fp, userCode, userLevel, 'insert'),
+    }));
+}
+
+// Real users extracted from TABLE: FORMPERM (OPEN/CHANGE/DELETE/INSERT user lists).
 export const APP_USERS: AppUser[] = [
   {
-    id: 'u-admin',
-    name: 'Admin',
+    id: 'u-arvind',
+    name: 'Arvind',
+    code: 'ARVIND',
     initial: 'A',
-    subtitle: 'View all reports and settings',
+    subtitle: 'Admin · Config, Series & Delete access',
     role: 'admin',
-    godown: 'All godowns',
-    permissions: [
-      { form: 'Sales bill', open: true, change: true, delete: true, add: true },
-      { form: 'Receipts', open: true, change: true, delete: true, add: true },
-      { form: 'Party master', open: true, change: true, delete: true, add: true },
-      { form: 'Dispatch / LR', open: true, change: true, delete: true, add: true },
-      { form: 'Reports & GST', open: true, change: true, delete: false, add: false },
-    ],
+    userLevel: 6,
+    godown: 'All godowns (SVT / SKT / STT)',
+    permissions: buildUserPermissions('ARVIND', 6),
   },
   {
-    id: 'u-priya',
-    name: 'Priya',
-    initial: 'P',
-    subtitle: 'Billing · Main godown',
+    id: 'u-dipak',
+    name: 'Dipak',
+    code: 'DIPAK',
+    initial: 'D',
+    subtitle: 'Manager · ATYPE, Series & Billing',
     role: 'user',
+    userLevel: 5,
     godown: 'Main godown',
-    permissions: [
-      { form: 'Sales bill', open: true, change: true, delete: false, add: true },
-      { form: 'Receipts', open: true, change: false, delete: false, add: true },
-      { form: 'Party master', open: true, change: false, delete: false, add: false },
-      { form: 'Dispatch / LR', open: true, change: false, delete: false, add: false },
-      { form: 'Stock & prices', open: true, change: false, delete: false, add: false },
-    ],
+    permissions: buildUserPermissions('DIPAK', 5),
   },
   {
-    id: 'u-ravi',
-    name: 'Ravi',
+    id: 'u-rajiv',
+    name: 'Rajiv',
+    code: 'RAJIV',
     initial: 'R',
-    subtitle: 'Accounts · Shown below',
+    subtitle: 'Accounts · Error check & Ledgers',
     role: 'user',
+    userLevel: 2,
     godown: 'Head office',
-    permissions: [
-      { form: 'Sales bill', open: true, change: true, delete: false, add: true },
-      { form: 'Receipts', open: true, change: true, delete: false, add: true },
-      { form: 'Party master', open: true, change: false, delete: false, add: false },
-      { form: 'Ledgers & ageing', open: true, change: false, delete: false, add: false },
-      { form: 'Bank reconciliation', open: true, change: true, delete: false, add: false },
-    ],
+    permissions: buildUserPermissions('RAJIV', 2),
   },
   {
-    id: 'u-suresh',
-    name: 'Suresh',
+    id: 'u-ravi-swami',
+    name: 'Ravi Swami',
+    code: 'RAVI SWAMI',
     initial: 'S',
-    subtitle: 'Dispatch · Main godown',
+    subtitle: 'Billing & Dispatch · Error check',
     role: 'user',
+    userLevel: 2,
     godown: 'Main godown',
-    permissions: [
-      { form: 'Sales bill', open: true, change: false, delete: false, add: false },
-      { form: 'Receipts', open: false, change: false, delete: false, add: false },
-      { form: 'Party master', open: true, change: false, delete: false, add: false },
-      { form: 'Dispatch / LR', open: true, change: true, delete: false, add: true },
-      { form: 'Stock & prices', open: true, change: false, delete: false, add: false },
-    ],
+    permissions: buildUserPermissions('RAVI SWAMI', 2),
   },
 ];
 
@@ -923,140 +990,174 @@ export const ATTENTION_ITEMS: AttentionItem[] = [
 ];
 
 export const RECENT_ACTIVITIES: ActivityItem[] = [
-  { id: 'act-1', text: 'Priya saved sales bill S-1042', time: '10:42', targetType: 'bill', targetId: 'b-1042' },
-  { id: 'act-2', text: 'Ravi added receipt R-3318', time: '10:15', targetType: 'receipt', targetId: 'r-3318' },
-  { id: 'act-3', text: 'Suresh updated LR details on case 218', time: '09:50', targetType: 'dispatch' },
-  { id: 'act-4', text: 'Priya generated e-way bill for S-1043', time: '09:24', targetType: 'bill', targetId: 'b-1043' },
+  { id: 'act-1', text: 'Dipak saved sales bill S-1042', time: '10:42', targetType: 'bill', targetId: 'b-1042' },
+  { id: 'act-2', text: 'Rajiv added receipt R-3318', time: '10:15', targetType: 'receipt', targetId: 'r-3318' },
+  { id: 'act-3', text: 'Ravi Swami updated LR details on case 218', time: '09:50', targetType: 'dispatch' },
+  { id: 'act-4', text: 'Arvind reviewed e-way bill for S-1043', time: '09:24', targetType: 'bill', targetId: 'b-1043' },
   { id: 'act-5', text: 'Auto backup completed to cloud vault', time: '09:00', targetType: 'dispatch' },
 ];
 
-export const REPORTS_LIST: ReportItem[] = [
-  {
-    id: 'rep-1',
-    section: 'OUTSTANDING & LEDGERS',
-    title: 'Debtors ageing analysis',
-    target: 'DebtorsAgeing',
-    description: 'Bucketed receivables as on 02-12-2026',
-  },
-  {
-    id: 'rep-2',
-    section: 'OUTSTANDING & LEDGERS',
-    title: 'Creditors ageing analysis',
-    target: 'CreditorsAgeing',
-    description: 'Mills & supplier payables against 45-day MSME limit',
-  },
-  {
-    id: 'rep-3',
-    section: 'OUTSTANDING & LEDGERS',
-    title: 'Outstanding bills with interest',
+// Optional rich sample summaries attached to matching real UDRS report settings
+const SAMPLE_REPORT_SUMMARIES: Record<
+  string,
+  Pick<ReportItem, 'summaryRows' | 'totalLabel' | 'totalValue' | 'target'>
+> = {
+  'OUTSTANDING BILLS WITH INT.': {
     target: 'ReportDetail',
-    description: 'Overdue receivables with 18% p.a. accrued interest calculation',
     summaryRows: [
       { label: 'R. K. Brothers · S-0941', sub: '94 days overdue · Int. ₹20,030', value: '₹4,32,000', tone: 'red' },
       { label: 'Om Textiles · S-0987', sub: '71 days overdue · Int. ₹21,384', value: '₹6,10,800', tone: 'red' },
       { label: 'Mahalaxmi Sarees · S-1004', sub: '52 days · Int. ₹12,684', value: '₹8,20,400', tone: 'amber' },
       { label: 'Shree Ganesh Fabrics · S-1021', sub: '38 days · Grace period', value: '₹9,85,000', tone: 'default' },
     ],
-    totalLabel: 'Total interest accrued',
+    totalLabel: 'Total interest accrued (sample)',
     totalValue: '₹54,098',
   },
-  {
-    id: 'rep-4',
-    section: 'OUTSTANDING & LEDGERS',
-    title: 'Detailed ledgers',
-    target: 'PartyLedger',
-    description: 'Running party-wise statement with voucher drill-down',
-  },
-  {
-    id: 'rep-5',
-    section: 'SALES & PURCHASE',
-    title: 'Sales register',
+  'SALES REGISTER': {
     target: 'ReportDetail',
-    description: 'GST tax invoice register for December 2026',
     summaryRows: [
       { label: 'S-1043 · Shree Ganesh Fabrics', sub: '02-12-2026 · 180 pcs · IRN ✓', value: '₹50,010', tone: 'green' },
       { label: 'S-1042 · Mahalaxmi Sarees', sub: '02-12-2026 · 230 pcs · IRN pending', value: '₹77,484', tone: 'amber' },
       { label: 'S-1040 · Shree Ganesh Fabrics', sub: '30-11-2026 · 420 pcs · IRN ✓', value: '₹1,28,000', tone: 'green' },
       { label: 'S-1034 · Shree Ganesh Fabrics', sub: '25-11-2026 · 675 pcs · IRN ✓', value: '₹2,10,000', tone: 'green' },
     ],
-    totalLabel: 'Register total (shown)',
+    totalLabel: 'Register total (sample)',
     totalValue: '₹4,65,494',
   },
-  {
-    id: 'rep-6',
-    section: 'SALES & PURCHASE',
-    title: 'Monthly sales / purchase analysis',
+  'MONTHLY SALES / PURCHASE ANALYSIS': {
     target: 'ReportDetail',
-    description: 'FY 2026-27 month-on-month turnover comparison',
     summaryRows: [
       { label: 'November 2026', sub: 'Purchase ₹18.4L · Margin 14.2%', value: '₹34,20,000', tone: 'green' },
       { label: 'October 2026 (Diwali peak)', sub: 'Purchase ₹26.8L · Margin 15.8%', value: '₹48,90,500', tone: 'green' },
       { label: 'September 2026', sub: 'Purchase ₹16.2L · Margin 13.6%', value: '₹29,75,000', tone: 'default' },
       { label: 'August 2026', sub: 'Purchase ₹14.9L · Margin 12.9%', value: '₹24,60,200', tone: 'default' },
     ],
-    totalLabel: 'Q2–Q3 cumulative sales',
+    totalLabel: 'Q2–Q3 cumulative sales (sample)',
     totalValue: '₹1,37,45,700',
   },
-  {
-    id: 'rep-7',
-    section: 'SALES & PURCHASE',
-    title: 'Grey purchase register',
+  'GREY PURCHASE REGISTER': {
     target: 'ReportDetail',
-    description: 'Loom & grey fabric inward bills (unprocessed)',
     summaryRows: [
       { label: 'GP-412 · Bharat Silk Mills', sub: '28-11-2026 · 12,400 mtrs · Georgette', value: '₹6,44,800', tone: 'default' },
       { label: 'GP-409 · Laxmi Yarn Suppliers', sub: '24-11-2026 · 8,200 mtrs · Chiffon', value: '₹3,98,000', tone: 'default' },
       { label: 'GP-405 · Bharat Silk Mills', sub: '19-11-2026 · 9,600 mtrs · Crepe', value: '₹4,97,200', tone: 'default' },
     ],
-    totalLabel: 'Grey purchases (Nov)',
+    totalLabel: 'Grey purchases (sample)',
     totalValue: '₹15,40,000',
   },
-  {
-    id: 'rep-8',
-    section: 'SALES & PURCHASE',
-    title: 'Mill inward register',
+  'MILL RECEIPT REGISTER': {
     target: 'ReportDetail',
-    description: 'Processed takas & bales received from dyeing houses',
     summaryRows: [
       { label: 'MI-219 · Vardhman Processing', sub: 'Lot 88 · 42 takas · Shortage 1.2%', value: '₹2,18,400', tone: 'default' },
       { label: 'MI-214 · Surya Dyeing House', sub: 'Lot 84 · 36 takas · Shortage 0.8%', value: '₹1,76,200', tone: 'default' },
       { label: 'MI-208 · Vardhman Processing', sub: 'Lot 79 · 55 takas · Shortage 1.9%', value: '₹2,94,000', tone: 'amber' },
     ],
-    totalLabel: 'Total processed inward',
+    totalLabel: 'Processed inward (sample)',
     totalValue: '₹6,88,600',
   },
-  {
-    id: 'rep-9',
-    section: 'GST & COMPLIANCE',
-    title: 'GSTR-1 summary',
+  'GSTR-1 B2B': {
     target: 'ReportDetail',
-    description: 'B2B taxable values & HSN 5407 outward tax summary',
     summaryRows: [
       { label: 'B2B Invoices (142)', sub: 'CGST ₹4.1L · SGST ₹4.1L · IGST ₹6.9L', value: '₹3,02,40,000', tone: 'green' },
       { label: 'Credit / Debit Notes (6)', sub: 'Rate difference & returns', value: '− ₹3,18,400', tone: 'amber' },
-      { label: 'HSN 5407 summary', sub: 'Synthetic woven fabrics · 5% GST', value: '₹2,99,21,600', tone: 'default' },
+      { label: 'HSN 5407 / 5408 summary', sub: 'Synthetic woven fabrics · 5% GST', value: '₹2,99,21,600', tone: 'default' },
     ],
-    totalLabel: 'Net tax liability',
+    totalLabel: 'Net tax liability (sample)',
     totalValue: '₹14,96,080',
   },
+  'CREDITORS AGEING MSME (ABOVE 45 DAYS)': {
+    target: 'CreditorsAgeing',
+  },
+};
+
+function resolveReportTarget(u: (typeof EMPIRE_UDRS_REPORTS)[number]): ReportItem['target'] {
+  const s = u.setting.toUpperCase();
+  const f = u.form.toUpperCase();
+  if (s === 'DEBTORS AGEING ANALYSIS' || (f === 'SOUTSTANDING' && s.includes('DEBTORS') && s.includes('AGEING'))) {
+    return 'DebtorsAgeing';
+  }
+  if (s === 'CREDITORS AGEING ANALYSIS' || (f === 'POUTSTANDING' && s.includes('CREDITORS') && s.includes('AGEING'))) {
+    return 'CreditorsAgeing';
+  }
+  if (s === 'DETAILED LEDGERS' || (f === 'RDLEDGER' && s === 'LEDGER')) {
+    return 'PartyLedger';
+  }
+  return 'ReportDetail';
+}
+
+const PINNED_SECTIONS = [
+  'OUTSTANDING & PAYMENT REPORTS',
+  'LEDGERS & AGEING',
+  'GST & COMPLIANCE',
+  'SALES, DISPATCH & INVENTORY',
+  'STOCK & PRICE LISTS',
+  'GREY, MILLS & ORDERS',
+  'MILL RECEIPT & COSTING',
+  'DOCUMENTS & COVERING LETTERS',
+  'MASTERS & QUICK REPORTS',
+  'AUDIT & USER WORK',
 ];
 
+// All 126 real UDRS reports from Empire_Report_Settings.txt + visible column schemas from TABLE: settings
+export const REPORTS_LIST: ReportItem[] = [
+  ...EMPIRE_UDRS_REPORTS.map((u) => {
+    const sample = SAMPLE_REPORT_SUMMARIES[u.setting.toUpperCase()];
+    const target = sample?.target ?? resolveReportTarget(u);
+    const colCount = u.columns.length;
+    const descParts = [u.form, colCount > 0 ? `${colCount} cols` : 'custom layout'];
+    if (u.subtype) descParts.push(u.subtype);
+    if (u.remark) descParts.push(u.remark);
+    return {
+      id: u.id,
+      section: u.section,
+      title: u.title,
+      target,
+      description: descParts.join(' · '),
+      form: u.form,
+      setting: u.setting,
+      reportForm: u.reportForm,
+      recordSource: u.recordSource,
+      subtype: u.subtype,
+      securityLevel: u.securityLevel,
+      summaryOnly: u.summaryOnly,
+      userReport: u.userReport,
+      columns: u.columns,
+      ...(sample?.summaryRows
+        ? {
+            summaryRows: sample.summaryRows,
+            totalLabel: sample.totalLabel,
+            totalValue: sample.totalValue,
+          }
+        : {}),
+    };
+  }),
+].sort((a, b) => {
+  const sa = PINNED_SECTIONS.indexOf(a.section);
+  const sb = PINNED_SECTIONS.indexOf(b.section);
+  if (sa !== sb) return (sa === -1 ? 99 : sa) - (sb === -1 ? 99 : sb);
+  // Pin drill-down & sample-enriched reports to the top of each section
+  const pa = a.target !== 'ReportDetail' || a.summaryRows ? 0 : 1;
+  const pb = b.target !== 'ReportDetail' || b.summaryRows ? 0 : 1;
+  if (pa !== pb) return pa - pb;
+  return a.title.localeCompare(b.title);
+});
+
 export const COMPANY_PROFILE_SETTINGS: SettingItem[] = [
-  { id: 'cp1', title: 'Firm name', value: 'Empire Textiles' },
-  { id: 'cp2', title: 'GSTIN', value: '[YOUR GSTIN]' },
-  { id: 'cp3', title: 'PAN', value: '[YOUR PAN]' },
-  { id: 'cp4', title: 'MSME registration', value: '[YOUR MSME NO.]' },
+  { id: 'cp1', title: 'Active firm', value: EMPIRE_FIRM_CODES.join(' · ') },
+  { id: 'cp2', title: 'Active banks', value: `${EMPIRE_BANK_ACCOUNTS.length} configured` },
+  { id: 'cp3', title: 'HSN codes', value: EMPIRE_HSN_CODES.join(', ') },
+  { id: 'cp4', title: 'Voucher series', value: `${EMPIRE_SERIES_CODES.length} series` },
 ];
 
 export const GST_SETTINGS: SettingItem[] = [
-  { id: 'g1', title: 'GST billing', subtitle: 'Tax columns on sale bills', enabled: true },
-  { id: 'g2', title: 'E-invoice (IRN)', subtitle: 'Auto-created on saving a bill', enabled: true },
-  { id: 'g3', title: 'E-way bill details', subtitle: 'Vehicle and EWB number on bills', enabled: true },
-  { id: 'g4', title: 'TDS on net amount', subtitle: 'Otherwise on gross amount', enabled: false },
+  { id: 'g1', title: 'GST billing', subtitle: `Tax columns · HSN ${EMPIRE_HSN_CODES.join(', ')}`, enabled: true },
+  { id: 'g2', title: 'E-invoice (IRN)', subtitle: 'Schema table: BILLS_einv', enabled: true },
+  { id: 'g3', title: 'E-way bill & LR details', subtitle: 'Schema table: BILLS_lr & TRANSPORTS', enabled: true },
+  { id: 'g4', title: 'TDS / 194Q on net', subtitle: 'UDRS includes TDS, TCS & 194Q reports', enabled: false },
 ];
 
 export const SECURITY_SETTINGS: SettingItem[] = [
-  { id: 's1', title: 'Auto backup', subtitle: 'Every 60 minutes · last at 12:30', enabled: true },
-  { id: 's2', title: 'Audit log', subtitle: 'Track edits, deletes & prints', enabled: true },
-  { id: 's3', title: 'Desktop software sync', subtitle: 'Connected · Last synced 2 min ago', enabled: true },
+  { id: 's1', title: 'MySQL schema loaded', subtitle: `Empire_Schema.sql · ${EMPIRE_SCHEMA_TABLE_COUNT} tables (DDL only)`, enabled: true },
+  { id: 's2', title: 'Report metadata loaded', subtitle: `${EMPIRE_SETTINGS_STATS.udrsCount} UDRS · ${EMPIRE_SETTINGS_STATS.formPermCount} FORMPERM · ${EMPIRE_SETTINGS_STATS.settingsRowCount} cols`, enabled: true },
+  { id: 's3', title: 'Credentials excluded', subtitle: 'SMTP & bank numbers stripped on import', enabled: true },
 ];

@@ -24,7 +24,7 @@ const AppContext = createContext<AppContextValue | null>(null);
 
 export function AppProvider({ children }: { children: React.ReactNode }) {
   const [role, setRole] = useState<UserRole>('admin');
-  const [userName, setUserName] = useState<string>('Admin');
+  const [userName, setUserName] = useState<string>('Arvind');
   const [firm, setFirm] = useState<string>(FIRMS[0]);
   const [financialYear, setFinancialYear] = useState<string>(FINANCIAL_YEARS[0]);
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
@@ -47,9 +47,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     setFirm(nextFirm);
     setFinancialYear(nextYear);
     if (nextRole === 'admin') {
-      setUserName(trimmed || 'Admin');
+      setUserName(trimmed || 'Arvind');
     } else {
-      const cap = trimmed ? trimmed.charAt(0).toUpperCase() + trimmed.slice(1) : 'Priya';
+      const cap = trimmed ? trimmed.charAt(0).toUpperCase() + trimmed.slice(1) : 'Ravi Swami';
       setUserName(cap);
     }
     setIsAuthenticated(true);
@@ -57,7 +57,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   const switchRole = (nextRole: UserRole) => {
     setRole(nextRole);
-    setUserName(nextRole === 'admin' ? 'Admin' : 'Priya');
+    setUserName(nextRole === 'admin' ? 'Arvind' : 'Ravi Swami');
     setRoleMenuVisible(false);
     setIsAuthenticated(true);
   };

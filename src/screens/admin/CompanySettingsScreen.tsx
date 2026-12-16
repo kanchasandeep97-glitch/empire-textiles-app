@@ -6,6 +6,14 @@ import {
   GST_SETTINGS,
   SECURITY_SETTINGS,
 } from '../../data/dummyData';
+import {
+  EMPIRE_BANK_ACCOUNTS,
+  EMPIRE_FIRM_CODES,
+  EMPIRE_HSN_CODES,
+  EMPIRE_SERIES_CODES,
+  EMPIRE_SETTINGS_STATS,
+} from '../../data/empireMetadata';
+import { EMPIRE_SCHEMA_TABLE_COUNT } from '../../types/empireSchema';
 import { useApp } from '../../context/AppContext';
 import { AppHeader } from '../../components/AppHeader';
 import { Card, SectionLabel } from '../../components/Card';
@@ -74,6 +82,32 @@ export function CompanySettingsScreen() {
           ))}
         </Card>
 
+        <SectionLabel>BANKS & VOUCHER SERIES</SectionLabel>
+        <Card>
+          <View style={[styles.profileRow, styles.divider]}>
+            <Text style={styles.profileLabel}>Firm short codes</Text>
+            <Text style={styles.profileValue}>{EMPIRE_FIRM_CODES.join(' · ')}</Text>
+          </View>
+          <View style={[styles.profileRow, styles.divider]}>
+            <Text style={styles.profileLabel}>Bank columns</Text>
+            <Text style={[styles.profileValue, { fontSize: 13.5, textAlign: 'right', flex: 1, marginLeft: 12 }]}>
+              {EMPIRE_BANK_ACCOUNTS.join(', ')}
+            </Text>
+          </View>
+          <View style={[styles.profileRow, styles.divider]}>
+            <Text style={styles.profileLabel}>HSN codes</Text>
+            <Text style={styles.profileValue}>{EMPIRE_HSN_CODES.join(', ')}</Text>
+          </View>
+          <View style={styles.toggleRow}>
+            <View style={styles.toggleText}>
+              <Text style={styles.settingTitle}>{EMPIRE_SERIES_CODES.length} voucher series</Text>
+              <Text style={styles.settingSub} numberOfLines={2}>
+                {EMPIRE_SERIES_CODES.slice(0, 12).join(', ')}…
+              </Text>
+            </View>
+          </View>
+        </Card>
+
         <SectionLabel>DATA & SECURITY</SectionLabel>
         <Card>
           {SECURITY_SETTINGS.map((item, idx) => (
@@ -98,13 +132,24 @@ export function CompanySettingsScreen() {
           ))}
         </Card>
 
+        <Card style={{ marginTop: 12, padding: 14, backgroundColor: Colors.tealSoft, borderColor: '#C5DDD9' }}>
+          <Text style={{ fontSize: 13, fontWeight: '700', color: Colors.tealDark }}>
+            Connected metadata summary
+          </Text>
+          <Text style={{ fontSize: 12.5, lineHeight: 18, color: Colors.tealDark, marginTop: 3 }}>
+            {EMPIRE_SCHEMA_TABLE_COUNT} MySQL tables from Empire_Schema.sql (DDL only, 0 data rows) and{' '}
+            {EMPIRE_SETTINGS_STATS.udrsCount} reports, {EMPIRE_SETTINGS_STATS.formPermCount} permission forms,{' '}
+            {EMPIRE_SETTINGS_STATS.settingsRowCount} column configs from Empire_Report_Settings.txt. Transaction rows remain sample data until linked to a live API.
+          </Text>
+        </Card>
+
         <View style={styles.actionGroup}>
           <TouchableOpacity
             style={styles.switchBtn}
             activeOpacity={0.8}
             onPress={() => switchRole('user')}
           >
-            <Text style={styles.switchBtnText}>Preview User View (Priya)</Text>
+            <Text style={styles.switchBtnText}>Preview User View (Ravi Swami)</Text>
           </TouchableOpacity>
           <TouchableOpacity
             style={styles.signOutBtn}

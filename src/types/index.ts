@@ -137,9 +137,11 @@ export interface FormPermission {
 export interface AppUser {
   id: string;
   name: string;
+  code: string;
   initial: string;
   subtitle: string;
   role: UserRole;
+  userLevel: number;
   godown: string;
   permissions: FormPermission[];
 }
@@ -162,12 +164,28 @@ export interface ActivityItem {
   targetId?: string;
 }
 
+export interface ReportColumnMeta {
+  caption: string;
+  field: string;
+  agg: string;
+  dec: number;
+}
+
 export interface ReportItem {
   id: string;
   section: string;
   title: string;
   target: 'DebtorsAgeing' | 'CreditorsAgeing' | 'PartyLedger' | 'ReportDetail';
   description: string;
+  form?: string;
+  setting?: string;
+  reportForm?: string;
+  recordSource?: string;
+  subtype?: string;
+  securityLevel?: number;
+  summaryOnly?: boolean;
+  userReport?: boolean;
+  columns?: ReportColumnMeta[];
   summaryRows?: { label: string; sub: string; value: string; tone?: 'red' | 'green' | 'amber' | 'default' }[];
   totalLabel?: string;
   totalValue?: string;

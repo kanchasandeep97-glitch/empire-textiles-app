@@ -19,7 +19,7 @@ export function UserHomeScreen() {
     SALES_BILLS.find((b) => b.id === id)
   ).filter(Boolean) as typeof SALES_BILLS;
 
-  const displayName = userName === 'Admin' ? 'Priya' : userName;
+  const displayName = userName === 'Admin' || userName === 'Arvind' ? 'Ravi Swami' : userName;
 
   return (
     <View style={styles.screen}>

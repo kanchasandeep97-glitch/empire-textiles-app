@@ -59,7 +59,7 @@ export function RoleMenuModal() {
               <Text style={styles.avatarText}>A</Text>
             </View>
             <View style={{ flex: 1 }}>
-              <Text style={styles.optionTitle}>Admin view</Text>
+              <Text style={styles.optionTitle}>Admin view (Arvind)</Text>
               <Text style={styles.optionSub}>Dashboard, ageing, parties, reports & settings</Text>
             </View>
             {role === 'admin' ? <CheckIcon size={18} color={Colors.teal} /> : null}
@@ -70,10 +70,10 @@ export function RoleMenuModal() {
             onPress={() => switchRole('user')}
           >
             <View style={[styles.avatar, { backgroundColor: Colors.teal }]}>
-              <Text style={styles.avatarText}>P</Text>
+              <Text style={styles.avatarText}>S</Text>
             </View>
             <View style={{ flex: 1 }}>
-              <Text style={styles.optionTitle}>User view (Priya)</Text>
+              <Text style={styles.optionTitle}>User view (Ravi Swami)</Text>
               <Text style={styles.optionSub}>Bills, receipts, party ledger, stock & dispatch</Text>
             </View>
             {role === 'user' ? <CheckIcon size={18} color={Colors.teal} /> : null}
