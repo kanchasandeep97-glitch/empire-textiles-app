@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Expo
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+
+# Caches & local state
+.cache/
+.npm/
+*.log
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local reference uploads & generated standalone preview
+uploads/
+empire-textiles-preview.html
+empire-textiles-app.zip

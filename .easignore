@@ -1,0 +1,19 @@
+# Dependencies & build outputs (reinstalled on EAS)
+node_modules/
+.expo/
+dist/
+web-build/
+android/
+ios/
+
+# Caches & logs
+.cache/
+.npm/
+*.log
+
+# Repo & local-only files not needed for the mobile build
+.git/
+uploads/
+empire-textiles-preview.html
+empire-textiles-app.zip
+README.md
