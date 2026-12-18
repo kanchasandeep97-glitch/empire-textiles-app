@@ -1,9 +1,11 @@
 import React, { useEffect, useState } from 'react';
-import { ActivityIndicator, Alert, BackHandler, FlatList, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, Alert, BackHandler, FlatList, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Colors } from '../theme';
+import Dropdown from './Dropdown';
+import { s } from './styles';
 import { Bill, Firm, Item, Party, get, login } from './api';
-import { TITLES, day, money, shareInvoice, taxLines } from './invoice';
+import { day, fyOf, money, shareInvoice, sideOf, taxLines, titleOf } from './invoice';
 
 const Button = ({ label, onPress }: { label: string; onPress: () => void }) => (
   <TouchableOpacity style={s.button} onPress={onPress}><Text style={s.buttonText}>{label}</Text></TouchableOpacity>
@@ -19,6 +21,10 @@ export default function PartyApp() {
   const [parties, setParties] = useState<Party[]>([]);
   const [open, setOpen] = useState<{ bill: Bill; items: Item[] } | null>(null);
   const [search, setSearch] = useState('');
+  const [cno, setCno] = useState(0);
+  const [year, setYear] = useState('');
+  const [side, setSide] = useState('S');
+  const [ready, setReady] = useState(false);
 
   const run = async (task: () => Promise<void>) => {
     setBusy(true);
@@ -33,6 +39,11 @@ export default function PartyApp() {
       get<Firm>(t, 'firms?select=*&order=cno'),
       get<Party>(t, 'parties?select=*&order=code'),
     ]);
+    const mine = f.filter((x) => b.some((y) => y.cno === x.cno));
+    const first = b[0];
+    const years = new Set(b.filter((y) => y.cno === first?.cno).map((y) => fyOf(y.bill_date)));
+    setCno(first?.cno ?? 0); setYear(first ? fyOf(first.bill_date) : '');
+    setReady(mine.length <= 1 && years.size <= 1);
     setBills(b); setFirms(f); setParties(p); setToken(t); setPassword('');
   });
 
@@ -70,7 +81,7 @@ export default function PartyApp() {
       <SafeAreaView style={s.screen}>
         <ScrollView>
           <Text style={s.link} onPress={() => setOpen(null)}>‹ Back</Text>
-          <Text style={s.title}>{TITLES[b.type] ?? 'Bill'} {b.bill_no}</Text>
+          <Text style={s.title}>{titleOf(b)} {b.bill_no}</Text>
           <Text style={s.sub}>{firm(b.cno)?.name} · {day(b.bill_date)}</Text>
           {open.items.map((i) => (
             <View key={i.srno} style={s.card}>
@@ -89,12 +100,35 @@ export default function PartyApp() {
     );
   }
 
-  const shown = bills.filter((b) => `${b.bill_no} ${day(b.bill_date)} ${firm(b.cno)?.name}`.toLowerCase().includes(search.toLowerCase()));
+  const mine = firms.filter((f) => bills.some((b) => b.cno === f.cno));
+  const years = [...new Set(bills.filter((b) => b.cno === cno).map((b) => fyOf(b.bill_date)))].sort().reverse();
+  if (!ready) {
+    return (
+      <SafeAreaView style={s.screen}>
+        <Text style={s.title}>Select company and year</Text>
+        <Dropdown label="Company" value={String(cno)} options={mine.map((f) => ({ value: String(f.cno), label: f.name }))}
+          onChange={(v) => { setCno(+v); setYear([...new Set(bills.filter((b) => b.cno === +v).map((b) => fyOf(b.bill_date)))].sort().reverse()[0]); }} />
+        <Dropdown label="Year" value={year} options={years.map((y) => ({ value: y, label: y }))} onChange={setYear} />
+        <Button label="Continue" onPress={() => setReady(true)} />
+      </SafeAreaView>
+    );
+  }
+
+  const shown = bills.filter((b) => b.cno === cno && fyOf(b.bill_date) === year && sideOf(b.type) === side
+    && `${b.bill_no} ${day(b.bill_date)} ${b.type_name}`.toLowerCase().includes(search.toLowerCase()));
   return (
     <SafeAreaView style={s.screen}>
-      <Text style={s.link} onPress={() => { setToken(''); setBills([]); }}>Sign out</Text>
+      <Text style={s.link} onPress={() => { setToken(''); setBills([]); setReady(false); }}>Sign out</Text>
       <Text style={s.title}>{parties[0]?.name}</Text>
-      <TextInput style={s.input} placeholder="Search bill no, date or firm" value={search} onChangeText={setSearch} />
+      <Text style={s.sub}>{firm(cno)?.name} · {year}  <Text style={s.link} onPress={() => setReady(false)}>Change</Text></Text>
+      <View style={{ flexDirection: 'row', gap: 8 }}>
+        {[['S', 'Sales'], ['P', 'Purchase']].map(([k, l]) => (
+          <TouchableOpacity key={k} style={[s.card, { flex: 1, alignItems: 'center' }, side === k && { borderColor: Colors.teal }]} onPress={() => setSide(k)}>
+            <Text style={s.bold}>{l}</Text>
+          </TouchableOpacity>
+        ))}
+      </View>
+      <TextInput style={s.input} placeholder="Search bill no, date or type" value={search} onChangeText={setSearch} />
       {spinner}
       <FlatList
         data={shown}
@@ -102,23 +136,11 @@ export default function PartyApp() {
         ListEmptyComponent={<Text style={s.sub}>No bills found.</Text>}
         renderItem={({ item: b }) => (
           <TouchableOpacity style={s.card} disabled={busy} onPress={() => openBill(b)}>
-            <Text style={s.bold}>{TITLES[b.type] ?? 'Bill'} {b.bill_no} · {money(b.amount)}</Text>
-            <Text style={s.sub}>{day(b.bill_date)} · {firm(b.cno)?.name}</Text>
+            <Text style={s.bold}>{titleOf(b)} {b.bill_no} · {money(b.amount)}</Text>
+            <Text style={s.sub}>{day(b.bill_date)}</Text>
           </TouchableOpacity>
         )}
       />
     </SafeAreaView>
   );
 }
-
-const s = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: Colors.canvas, padding: 16 },
-  title: { fontSize: 20, fontWeight: '700', color: Colors.textPrimary, marginVertical: 8 },
-  sub: { color: Colors.textSecondary, marginTop: 2 },
-  bold: { fontWeight: '700', color: Colors.textPrimary },
-  link: { color: Colors.teal, fontWeight: '700', paddingVertical: 6 },
-  input: { backgroundColor: Colors.surface, borderWidth: 1, borderColor: Colors.border, borderRadius: 10, padding: 12, marginBottom: 10 },
-  card: { backgroundColor: Colors.surface, borderWidth: 1, borderColor: Colors.border, borderRadius: 12, padding: 12, marginBottom: 8 },
-  button: { backgroundColor: Colors.teal, borderRadius: 10, padding: 14, alignItems: 'center', marginVertical: 8 },
-  buttonText: { color: Colors.white, fontWeight: '700' },
-});

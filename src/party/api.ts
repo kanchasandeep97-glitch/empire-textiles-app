@@ -5,7 +5,7 @@ export type Bill = {
   cno: number; type: string; vno: number; party_code: string; bill_no: string; bill_date: string;
   amount: number; gross: number; tax1_rate: number; tax1: number; tax2_rate: number; tax2: number;
   transport: string | null; lr_no: string | null; place: string | null;
-  irn: string | null; ack_no: string | null; qr: string | null;
+  irn: string | null; type_name: string | null; ack_no: string | null; qr: string | null;
 };
 export type Item = { srno: number; quality: string; hsn: string; pcs: number; mts: number; rate: number; unit: string; amount: number };
 export type Firm = { cno: number; name: string; address: string; mobile: string; gstin: string; pan: string };
