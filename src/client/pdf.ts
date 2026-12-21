@@ -1,11 +1,24 @@
+import * as FS from 'expo-file-system/legacy';
 import * as Print from 'expo-print';
 import * as Sharing from 'expo-sharing';
 import qrcode from 'qrcode-generator';
-import { BillDetail } from './api';
-import { dmy, inr, qty } from './format';
+import { BillDetail, Ledger } from './api';
+import { dmy, drcr, inr, qty } from './format';
 
 const esc = (v: unknown) => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br>');
 const num = (v: unknown) => Number(v ?? 0) || 0;
+
+
+/** gives the PDF a readable name (this is the name WhatsApp shows), falls back to the temporary name */
+async function named(uri: string, name: string): Promise<string> {
+  try {
+    const clean = name.replace(/[^\w\- .()]+/g, '').trim().replace(/\s+/g, ' ').slice(0, 80) || 'Document';
+    const to = `${FS.cacheDirectory}${clean}.pdf`;
+    await FS.deleteAsync(to, { idempotent: true });
+    await FS.copyAsync({ from: uri, to });
+    return to;
+  } catch { return uri; }
+}
 
 /** the money lines of a bill, in the order they are shown (zero lines are left out) */
 export function totalsOf(b: Record<string, any>): [string, number][] {
@@ -46,5 +59,28 @@ export async function shareBillPdf(d: BillDetail, title: string) {
     ${e?.irn ? `<p style="word-break:break-all">IRN: ${esc(e.irn)}<br>Ack No: ${esc(e.ack_no)}${e.ack_date ? ` · Ack Date: ${esc(e.ack_date)}` : ''}</p>` : ''}${qr}
     </body></html>`;
   const { uri } = await Print.printToFileAsync({ html });
-  await Sharing.shareAsync(uri, { mimeType: 'application/pdf', dialogTitle: 'Share bill' });
+  const file = await named(uri, `${title} ${b.bill || b.vno} - ${b.code ?? ''}`);
+  await Sharing.shareAsync(file, { mimeType: 'application/pdf', dialogTitle: 'Share bill' });
+}
+
+export async function shareLedgerPdf(a: { firm: string; code: string; ledger: Ledger; periodLabel: string; from?: string; to?: string; typeName: (t: string) => string }) {
+  const L = a.ledger, party = L.party ?? {};
+  const range = a.from || a.to ? `${a.from ? dmy(a.from) : 'start'} to ${a.to ? dmy(a.to) : 'today'}` : 'All entries';
+  const addr = [party.address1, party.address2, party.city1].filter(Boolean).join(', ');
+  const side = (v: number) => (v ? inr(v) : '');
+  const rows = L.rows.map(r => `<tr><td>${dmy(r.date)}</td><td>${esc(a.typeName(r.type))}${r.type === '00' ? '' : ' ' + esc(r.vno)}${r.narration ? `<br><span class="m">${esc(r.narration)}</span>` : ''}</td>
+    <td class="r">${side(r.dr)}</td><td class="r">${side(r.cr)}</td><td class="r">${esc(drcr(r.bal))}</td></tr>`).join('');
+  const opening = a.from ? `<tr><td></td><td><b>Opening balance</b></td><td></td><td></td><td class="r"><b>${esc(drcr(L.opening))}</b></td></tr>` : '';
+  const html = `<html><head><meta charset="utf-8"><style>
+    body{font:11px sans-serif;margin:22px;color:#111}h2,h3{margin:3px 0;text-align:center}table{width:100%;border-collapse:collapse;margin-top:10px}
+    td,th{border:1px solid #999;padding:4px;vertical-align:top}th{background:#eee}.r{text-align:right;white-space:nowrap}.m{color:#555}</style></head><body>
+    <h2>${esc(a.firm)}</h2><h3>Account Statement</h3>
+    <table><tr><td><b>${esc(a.code)}</b><br>${esc(addr)}${party.mobile ? `<br>Mobile: ${esc(party.mobile)}` : ''}</td><td>Period: ${esc(range)}<br>Closing balance: <b>${esc(drcr(L.closing))}</b></td></tr></table>
+    <table><tr><th>Date</th><th>Particulars</th><th>Debit</th><th>Credit</th><th>Balance</th></tr>${opening}${rows}
+    <tr><td></td><td class="r"><b>Total</b></td><td class="r"><b>${inr(L.total_dr)}</b></td><td class="r"><b>${inr(L.total_cr)}</b></td><td></td></tr>
+    <tr><td></td><td class="r"><b>Closing balance</b></td><td></td><td></td><td class="r"><b>${esc(drcr(L.closing))}</b></td></tr></table>
+    ${L.truncated ? '<p>Only the first 5000 entries are shown. Choose a shorter period for the rest.</p>' : ''}</body></html>`;
+  const { uri } = await Print.printToFileAsync({ html });
+  const file = await named(uri, `Statement ${a.code}`);
+  await Sharing.shareAsync(file, { mimeType: 'application/pdf', dialogTitle: 'Share statement' });
 }

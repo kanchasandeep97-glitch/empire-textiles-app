@@ -5,6 +5,7 @@ import { api, BillRow } from './api';
 import { GREY_PURCHASE_TYPES, SALES_GROUPS } from './config';
 import { dmy, inr, money, qty } from './format';
 import { shareBillPdf, totalsOf } from './pdf';
+import { openWhatsApp } from './share';
 import { Card, Chips, defaultPeriod, Empty, ErrorView, Footer, Header, Loading, PeriodChips, Screen, SearchBar, st, Summary, useDebounced, useLoad, usePaged, useSession } from './ui';
 
 export function BillsScreen({ kind, onBack, onOpen }: { kind: 'sales' | 'grey'; onBack: () => void; onOpen: (b: BillRow) => void }) {
@@ -53,7 +54,7 @@ const Line = ({ l, v, bold }: { l: string; v: string; bold?: boolean }) => (
 );
 
 export function BillDetailScreen({ type, vno, onBack }: { type: string; vno: number; onBack: () => void }) {
-  const { cno, typeName } = useSession();
+  const { cno, typeName, firmName } = useSession();
   const d = useLoad(() => api.billDetail(cno, type, vno), [cno, type, vno]);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
@@ -65,6 +66,11 @@ export function BillDetailScreen({ type, vno, onBack }: { type: string; vno: num
     setBusy(false);
   };
   const b = d.data?.bill;
+  const chat = async () => {
+    if (!d.data || !b) return;
+    const ok = await openWhatsApp(d.data.party?.mobile, `${firmName}\n${title} ${b.bill || b.vno} dated ${dmy(b.date)}\nAmount: ${money(b.billamt)}\n\nThank you.`);
+    if (!ok) setMsg('WhatsApp could not be opened on this phone.');
+  };
   return (
     <Screen>
       <Header title={`${title}`} subtitle={b ? `${b.bill || b.vno} · ${dmy(b.date)}` : undefined} onBack={onBack} />
@@ -99,7 +105,8 @@ export function BillDetailScreen({ type, vno, onBack }: { type: string; vno: num
           {d.data.einv?.irn ? <Card><Text style={st.sub}>E-invoice</Text><Text style={[st.sub, { color: Colors.textPrimary }]} selectable>IRN: {d.data.einv.irn}</Text>
             <Text style={st.sub}>Ack no: {d.data.einv.ack_no}{d.data.einv.ack_date ? ` · ${String(d.data.einv.ack_date).slice(0, 10).split('-').reverse().join('-')}` : ''}</Text></Card> : null}
           {msg ? <Text style={{ color: Colors.red, textAlign: 'center', marginTop: 10 }}>{msg}</Text> : null}
-          <Pressable onPress={share} disabled={busy} style={[st.button, busy && { opacity: 0.6 }]}><Text style={st.buttonText}>{busy ? 'Preparing…' : 'Share as PDF'}</Text></Pressable>
+          <Pressable onPress={share} disabled={busy} style={[st.button, busy && { opacity: 0.6 }]}><Text style={st.buttonText}>{busy ? 'Preparing…' : 'Share PDF (WhatsApp, email…)'}</Text></Pressable>
+          <Pressable onPress={chat} style={st.buttonAlt}><Text style={st.buttonAltText}>Send bill details on WhatsApp</Text></Pressable>
         </ScrollView>
       )}
     </Screen>

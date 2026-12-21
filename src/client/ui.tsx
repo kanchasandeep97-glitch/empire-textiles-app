@@ -167,4 +167,9 @@ export const st = StyleSheet.create({
   amount: { color: Colors.textPrimary, fontWeight: '700', fontSize: 15 },
   button: { backgroundColor: Colors.teal, borderRadius: Radius.md, padding: 14, alignItems: 'center', marginHorizontal: 12, marginTop: 14 },
   buttonText: { color: Colors.white, fontWeight: '700', fontSize: 15 },
+  buttonAlt: { backgroundColor: Colors.surface, borderWidth: 1.5, borderColor: Colors.teal, borderRadius: Radius.md, padding: 13, alignItems: 'center', marginHorizontal: 12, marginTop: 10 },
+  buttonAltText: { color: Colors.teal, fontWeight: '700', fontSize: 15 },
+  actionRow: { flexDirection: 'row', gap: 10, marginHorizontal: 12, marginTop: 10, flexShrink: 0 },
+  actionBtn: { flex: 1, backgroundColor: Colors.teal, borderRadius: Radius.md, paddingVertical: 11, alignItems: 'center' },
+  actionBtnAlt: { flex: 1, backgroundColor: Colors.surface, borderWidth: 1.5, borderColor: Colors.teal, borderRadius: Radius.md, paddingVertical: 10, alignItems: 'center' },
 });
