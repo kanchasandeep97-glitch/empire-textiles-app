@@ -26,9 +26,11 @@ export function periods(now = new Date()): Period[] {
   const y = now.getMonth() >= 3 ? now.getFullYear() : now.getFullYear() - 1;   // financial year starts in April
   return [
     { key: 'fy', label: `This year ${y}-${String(y + 1).slice(2)}`, from: `${y}-04-01`, to: `${y + 1}-03-31` },
-    { key: 'last', label: `Last year ${y - 1}-${String(y).slice(2)}`, from: `${y - 1}-04-01`, to: `${y}-03-31` },
+    { key: 'q1', label: 'Q1 Apr-Jun', from: `${y}-04-01`, to: `${y}-06-30` },
+    { key: 'q2', label: 'Q2 Jul-Sep', from: `${y}-07-01`, to: `${y}-09-30` },
+    { key: 'q3', label: 'Q3 Oct-Dec', from: `${y}-10-01`, to: `${y}-12-31` },
+    { key: 'q4', label: 'Q4 Jan-Mar', from: `${y + 1}-01-01`, to: `${y + 1}-03-31` },
     { key: 'month', label: 'This month', from: iso(new Date(now.getFullYear(), now.getMonth(), 1)), to: iso(new Date(now.getFullYear(), now.getMonth() + 1, 0)) },
-    { key: 'm3', label: 'Last 3 months', from: iso(new Date(now.getFullYear(), now.getMonth() - 3, now.getDate())), to: iso(now) },
     { key: 'all', label: 'All time' },
   ];
 }

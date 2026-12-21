@@ -32,14 +32,17 @@ export function BillsScreen({ kind, onBack, onOpen }: { kind: 'sales' | 'grey'; 
             renderItem={({ item: b }) => (
               <Card onPress={() => onOpen(b)}>
                 <View style={st.rowBetween}>
-                  <Text style={st.title} numberOfLines={2}>{b.party ?? '-'}</Text>
-                  <Text style={st.amount}>{money(b.amount)}</Text>
+                  <Text style={[st.title, { flex: 1 }]} numberOfLines={2}>{b.party ?? '-'}</Text>
+                  <Text style={[st.amount, { flexShrink: 0, paddingLeft: 6, paddingRight: 4 }]}>{b.bill || b.vno}</Text>
                 </View>
                 <View style={st.rowBetween}>
-                  <Text style={st.sub}>{typeName(b.type)} · {b.bill || b.vno}</Text>
-                  <Text style={st.sub}>{dmy(b.date)}</Text>
+                  <Text style={[st.sub, { flex: 1 }]} numberOfLines={1}>{typeName(b.type)}</Text>
+                  <Text style={[st.sub, { flexShrink: 0, paddingLeft: 6, paddingRight: 4 }]}>{dmy(b.date)}</Text>
                 </View>
-                {b.mts ? <Text style={st.sub}>{qty(b.mts)} mts{b.pcs ? ` · ${qty(b.pcs)} pcs` : ''}{b.challan ? ` · Challan ${b.challan}` : ''}</Text> : null}
+                <Text style={st.sub}>
+                  {b.mts ? `${qty(b.mts)} mts${b.pcs ? ` · ${qty(b.pcs)} pcs` : ''} · ` : ''}
+                  <Text style={{ fontWeight: '700', color: Colors.textPrimary }}>{money(b.amount)}</Text>
+                </Text>
               </Card>
             )} />}
     </Screen>

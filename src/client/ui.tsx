@@ -129,7 +129,7 @@ export function Summary({ items }: { items: { label: string; value: string; colo
 }
 
 export function Loading() { return <View style={st.center}><ActivityIndicator color={Colors.teal} size="large" /></View>; }
-export function Empty({ text }: { text: string }) { return <View style={st.center}><Text style={st.muted}>{text}</Text></View>; }
+export function Empty({ text }: { text: string }) { return <View style={st.center}><Text style={[st.muted, { textAlign: 'center', alignSelf: 'stretch', paddingHorizontal: 8 }]}>{text}</Text></View>; }
 export function ErrorView({ message, onRetry }: { message: string; onRetry?: () => void }) {
   return (
     <View style={st.center}>
