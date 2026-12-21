@@ -3,6 +3,7 @@ import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, ScrollVie
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Colors, Radius } from '../theme';
 import { errText, signIn } from './api';
+import { APP_VERSION } from './config';
 
 export default function Login({ notice, onDone }: { notice?: string | null; onDone: () => void }) {
   const insets = useSafeAreaInsets();
@@ -39,6 +40,7 @@ export default function Login({ notice, onDone }: { notice?: string | null; onDo
           </Pressable>
         </View>
         <Text style={s.help}>Use the username and password given to you by your service provider.</Text>
+        <Text style={[s.help, { marginTop: 6 }]}>Version {APP_VERSION}</Text>
       </ScrollView>
     </KeyboardAvoidingView>
   );

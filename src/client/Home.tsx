@@ -2,6 +2,7 @@ import React from 'react';
 import { Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Colors, Radius } from '../theme';
 import { api } from './api';
+import { APP_VERSION } from './config';
 import { drcr, money, when } from './format';
 import { Chips, Header, Screen, st, useLoad, useSession } from './ui';
 import type { Route } from './ClientApp';
@@ -50,6 +51,7 @@ export default function Home({ go }: { go: (r: Route) => void }) {
         <Text style={[st.sub, { textAlign: 'center', margin: 16 }]}>
           {overview.me.client_name} · licence until {overview.me.license_expires_at ? overview.me.license_expires_at.slice(0, 10).split('-').reverse().join('-') : '-'}
         </Text>
+        <Text style={[st.sub, { textAlign: 'center', marginBottom: 20, opacity: 0.7 }]}>Version {APP_VERSION}</Text>
       </ScrollView>
     </Screen>
   );

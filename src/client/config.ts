@@ -1,3 +1,8 @@
+import app from '../../app.json';
+
+/** shown on the home and sign-in screens, so you can see which version is installed */
+export const APP_VERSION = `${app.expo.version} (build ${(app.expo as { android?: { versionCode?: number } }).android?.versionCode ?? 1})`;
+
 // Public connection details (safe to ship in the app: all data is protected by the server's rules)
 export const SUPABASE_URL = 'https://opkatryymyfoftaemchd.supabase.co';
 export const SUPABASE_KEY = 'sb_publishable_tTGMNzqz-KMXhlsBlYPrTQ_tAaVduOf';
