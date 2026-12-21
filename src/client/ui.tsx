@@ -92,7 +92,7 @@ export function SearchBar({ value, onChange, placeholder }: { value: string; onC
 
 export function Chips<T extends string>({ options, value, onChange }: { options: { key: T; label: string }[]; value: T; onChange: (k: T) => void }) {
   return (
-    <ScrollView horizontal showsHorizontalScrollIndicator={false} style={st.chipRow} contentContainerStyle={{ paddingHorizontal: 12, gap: 8 }}>
+    <ScrollView horizontal showsHorizontalScrollIndicator={false} style={st.chipRow} contentContainerStyle={{ paddingHorizontal: 12, gap: 8, alignItems: 'center' }}>
       {options.map(o => (
         <Pressable key={o.key} onPress={() => onChange(o.key)} style={[st.chip, o.key === value && st.chipOn]}>
           <Text style={[st.chipText, o.key === value && st.chipTextOn]}>{o.label}</Text>
@@ -147,14 +147,14 @@ export const st = StyleSheet.create({
   backText: { color: Colors.white, fontSize: 34, lineHeight: 34, marginTop: -4 },
   headerTitle: { color: Colors.white, fontSize: 18, fontWeight: '700' },
   headerSub: { color: Colors.tealMutedText, fontSize: 12, marginTop: 1 },
-  search: { backgroundColor: Colors.surface, borderWidth: 1, borderColor: Colors.border, borderRadius: Radius.md, marginHorizontal: 12, marginTop: 10, paddingHorizontal: 12, paddingVertical: 10, color: Colors.textPrimary },
-  chipRow: { flexGrow: 0, marginTop: 10 },
-  chip: { paddingHorizontal: 12, paddingVertical: 7, borderRadius: Radius.pill, backgroundColor: Colors.surface, borderWidth: 1, borderColor: Colors.border },
+  search: { flexShrink: 0, backgroundColor: Colors.surface, borderWidth: 1, borderColor: Colors.border, borderRadius: Radius.md, marginHorizontal: 12, marginTop: 10, paddingHorizontal: 12, paddingVertical: 10, color: Colors.textPrimary },
+  chipRow: { flexGrow: 0, flexShrink: 0, height: 40, marginTop: 10 },
+  chip: { paddingHorizontal: 14, paddingVertical: 8, borderRadius: Radius.pill, backgroundColor: Colors.surface, borderWidth: 1, borderColor: Colors.border },
   chipOn: { backgroundColor: Colors.teal, borderColor: Colors.teal },
   chipText: { color: Colors.textSecondary, fontWeight: '600', fontSize: 13 },
   chipTextOn: { color: Colors.white },
   card: { backgroundColor: Colors.surface, borderWidth: 1, borderColor: Colors.border, borderRadius: Radius.md, padding: 12, marginHorizontal: 12, marginTop: 8 },
-  summary: { flexDirection: 'row', gap: 10, backgroundColor: Colors.tealSoft, marginHorizontal: 12, marginTop: 10, padding: 12, borderRadius: Radius.md },
+  summary: { flexShrink: 0, flexDirection: 'row', gap: 10, backgroundColor: Colors.tealSoft, marginHorizontal: 12, marginTop: 10, padding: 12, borderRadius: Radius.md },
   sumLabel: { color: Colors.textSecondary, fontSize: 11, textTransform: 'uppercase', letterSpacing: 0.4 },
   sumValue: { color: Colors.textPrimary, fontSize: 17, fontWeight: '700', marginTop: 2 },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24, minHeight: 160 },
