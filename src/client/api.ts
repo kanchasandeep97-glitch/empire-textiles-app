@@ -14,9 +14,9 @@ export type BillRow = { type: string; vno: number; date: string; party: string |
 export type BillsPage = { total: number; amount: number; rows: BillRow[] };
 export type Rec = Record<string, any>;
 export type BillDetail = { bill: Rec; items: Rec[]; einv: Rec | null; party: Rec | null; firm: Rec | null };
-export type PartyRow = { code: string; city: string | null; mobile: string | null; dr: number; cr: number; bal: number };
-export type PartiesPage = { total: number; receivable: number; payable: number; rows: PartyRow[] };
-export type LedgerRow = { date: string; type: string; vno: number; narration: string | null; dr: number; cr: number; bal: number };
+export type PartyRow = { code: string; city: string | null; mobile: string | null; opening: number; dr: number; cr: number; bal: number };
+export type PartiesPage = { total: number; receivable: number; payable: number; total_opening: number; total_dr: number; total_cr: number; rows: PartyRow[] };
+export type LedgerRow = { date: string; type: string; vno: number; narration: string | null; dr: number; cr: number; bal: number; bill_no: string | null; remark: string | null };
 export type Ledger = { opening: number; closing: number; total_dr: number; total_cr: number; count: number; truncated: boolean; party: Rec | null; rows: LedgerRow[] };
 export type BankRow = { type: string; vno: number; date: string; bank: string | null; party: string | null; amount: number; narration: string | null };
 export type BankPage = { total: number; receipts: number; payments: number; banks: string[]; rows: BankRow[] };
@@ -99,9 +99,9 @@ export const api = {
     call<BillsPage>('app_client_bills', { p_cno: a.cno, p_types: a.types, p_from: a.from ?? null, p_to: a.to ?? null,
       p_search: a.search || null, p_offset: a.offset ?? 0, p_limit: a.limit ?? 50 }),
   billDetail: (cno: number, type: string, vno: number) => call<BillDetail>('app_client_bill_detail', { p_cno: cno, p_type: type, p_vno: vno }),
-  parties: (a: { cno: number; kind: 'all' | 'dr' | 'cr'; partiesOnly: boolean; sort: 'name' | 'amount'; search?: string; offset?: number; limit?: number }) =>
+  parties: (a: { cno: number; kind: 'all' | 'dr' | 'cr'; partiesOnly: boolean; sort: 'name' | 'amount'; search?: string; from?: string; to?: string; offset?: number; limit?: number }) =>
     call<PartiesPage>('app_client_parties', { p_cno: a.cno, p_kind: a.kind, p_parties_only: a.partiesOnly, p_sort: a.sort,
-      p_search: a.search || null, p_offset: a.offset ?? 0, p_limit: a.limit ?? 100 }),
+      p_search: a.search || null, p_from: a.from ?? null, p_upto: a.to ?? null, p_offset: a.offset ?? 0, p_limit: a.limit ?? 100 }),
   ledger: (cno: number, code: string, from?: string, to?: string) =>
     call<Ledger>('app_client_ledger', { p_cno: cno, p_code: code, p_from: from ?? null, p_to: to ?? null }),
   bank: (a: { cno: number; kind?: 'B1' | 'B2'; bank?: string; from?: string; to?: string; search?: string; offset?: number; limit?: number }) =>

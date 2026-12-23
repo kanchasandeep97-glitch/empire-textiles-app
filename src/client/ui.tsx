@@ -1,9 +1,10 @@
 import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { ActivityIndicator, FlatList, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { DateTimePickerAndroid } from '@react-native-community/datetimepicker';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Colors, Radius } from '../theme';
 import { errText, Overview } from './api';
-import { Period, periods } from './format';
+import { dmy, Period, periods } from './format';
 
 // ---------- session (who is signed in, which firm is selected) ----------
 export type Session = { overview: Overview; cno: number; setCno: (n: number) => void; firmName: string; typeName: (t: string) => string;
@@ -109,6 +110,63 @@ export function PeriodChips({ value, onChange }: { value: Period; onChange: (p: 
 }
 export const defaultPeriod = (): Period => periods()[0];
 
+
+// ---------- desktop-style filter fields ----------
+const isoOf = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+export const todayIso = () => isoOf(new Date());
+export const fyStartIso = () => { const n = new Date(); return `${n.getMonth() >= 3 ? n.getFullYear() : n.getFullYear() - 1}-04-01`; };
+
+/** tap to pick a date (Android calendar dialog). value is 'YYYY-MM-DD' or empty */
+export function DateField({ label, value, onChange, empty }: { label: string; value?: string; onChange: (iso: string) => void; empty: string }) {
+  const open = () => {
+    if (Platform.OS !== 'android') return;
+    const [y, m, d] = (value || todayIso()).split('-').map(Number);
+    DateTimePickerAndroid.open({ value: new Date(y, m - 1, d), mode: 'date',
+      onChange: (e, date) => { if (e.type === 'set' && date) onChange(isoOf(date)); } });
+  };
+  return (
+    <Pressable onPress={open} style={st.dateBox}>
+      <Text style={st.dateLabel}>{label}</Text>
+      <Text style={st.dateValue}>{value ? dmy(value) : empty}</Text>
+    </Pressable>
+  );
+}
+export function DateRange({ from, to, onChange }: { from?: string; to?: string; onChange: (from: string | undefined, to: string | undefined) => void }) {
+  return (
+    <View style={st.dateRow}>
+      <DateField label="From date" value={from} empty="Start" onChange={v => onChange(v, to && to < v ? v : to)} />
+      <DateField label="To date" value={to} empty="Today" onChange={v => onChange(from && from > v ? v : from, v)} />
+    </View>
+  );
+}
+
+/** company (firm) selector: plain text when there is only one firm */
+export function CompanyField() {
+  const { overview, cno, setCno, firmName } = useSession();
+  const [open, setOpen] = useState(false);
+  const many = overview.firms.length > 1;
+  return (
+    <>
+      <Pressable disabled={!many} onPress={() => setOpen(true)} style={[st.dateBox, { marginHorizontal: 12, marginTop: 10 }]}>
+        <Text style={st.dateLabel}>Company</Text>
+        <Text style={st.dateValue} numberOfLines={1}>{firmName}{many ? '  ▾' : ''}</Text>
+      </Pressable>
+      <Modal visible={open} transparent animationType="fade" onRequestClose={() => setOpen(false)}>
+        <Pressable style={st.modalBack} onPress={() => setOpen(false)}>
+          <View style={st.modalCard}>
+            <Text style={[st.title, { marginBottom: 8 }]}>Select company</Text>
+            <FlatList data={overview.firms} keyExtractor={f => String(f.cno)} renderItem={({ item: f }) => (
+              <Pressable onPress={() => { setCno(f.cno); setOpen(false); }} style={[st.pickRow, f.cno === cno && { backgroundColor: Colors.tealSoft }]}>
+                <Text style={[st.title, f.cno === cno && { color: Colors.teal }]}>{f.firm}</Text>
+              </Pressable>
+            )} />
+          </View>
+        </Pressable>
+      </Modal>
+    </>
+  );
+}
+
 export function Card({ children, onPress, style }: { children: React.ReactNode; onPress?: () => void; style?: object }) {
   return onPress
     ? <Pressable onPress={onPress} style={({ pressed }) => [st.card, style, pressed && { opacity: 0.7 }]}>{children}</Pressable>
@@ -157,6 +215,13 @@ export const st = StyleSheet.create({
   summary: { flexShrink: 0, flexDirection: 'row', gap: 10, backgroundColor: Colors.tealSoft, marginHorizontal: 12, marginTop: 10, padding: 12, borderRadius: Radius.md },
   sumLabel: { color: Colors.textSecondary, fontSize: 11, textTransform: 'uppercase', letterSpacing: 0.4 },
   sumValue: { color: Colors.textPrimary, fontSize: 17, fontWeight: '700', marginTop: 2 },
+  dateRow: { flexDirection: 'row', gap: 10, marginHorizontal: 12, marginTop: 10, flexShrink: 0 },
+  dateBox: { flex: 1, flexShrink: 0, backgroundColor: Colors.surface, borderWidth: 1, borderColor: Colors.border, borderRadius: Radius.md, paddingHorizontal: 12, paddingVertical: 8 },
+  dateLabel: { color: Colors.textSecondary, fontSize: 11, textTransform: 'uppercase', letterSpacing: 0.4 },
+  dateValue: { color: Colors.textPrimary, fontSize: 15, fontWeight: '600', marginTop: 2 },
+  modalBack: { flex: 1, backgroundColor: 'rgba(0,0,0,0.45)', justifyContent: 'center', padding: 24 },
+  modalCard: { backgroundColor: Colors.surface, borderRadius: Radius.lg, padding: 16, maxHeight: '70%' },
+  pickRow: { paddingVertical: 12, paddingHorizontal: 10, borderRadius: Radius.md },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24, minHeight: 160 },
   muted: { color: Colors.textMuted, fontSize: 15 },
   retry: { marginTop: 12, backgroundColor: Colors.teal, borderRadius: Radius.md, paddingHorizontal: 18, paddingVertical: 10 },

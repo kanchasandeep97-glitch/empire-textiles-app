@@ -4,7 +4,7 @@ import { api, ApiError, onAuthLost, Overview, restoreSession, signOut as apiSign
 import { BankScreen } from './Bank';
 import { BillDetailScreen, BillsScreen } from './Bills';
 import Home from './Home';
-import { LedgerScreen, PartiesScreen } from './Ledgers';
+import { AllAccountsScreen, LedgerScreen, PartiesScreen } from './Ledgers';
 import Login from './Login';
 import { MillScreen } from './Mill';
 import { ErrorView, Loading, Session, SessionCtx } from './ui';
@@ -72,6 +72,7 @@ export default function ClientApp() {
       {r.name === 'home' ? <Home go={push} />
         : r.name === 'bills' ? <BillsScreen kind={r.kind} onBack={pop} onOpen={b => push({ name: 'bill', type: b.type, vno: b.vno })} />
         : r.name === 'bill' ? <BillDetailScreen type={r.type} vno={r.vno} onBack={pop} />
+        : r.name === 'parties' && r.mode === 'ledger' ? <AllAccountsScreen onBack={pop} onOpen={code => push({ name: 'ledger', code })} />
         : r.name === 'parties' ? <PartiesScreen mode={r.mode} onBack={pop} onOpen={code => push({ name: 'ledger', code })} />
         : r.name === 'ledger' ? <LedgerScreen code={r.code} onBack={pop} />
         : r.name === 'bank' ? <BankScreen onBack={pop} />

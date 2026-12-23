@@ -68,7 +68,7 @@ export async function shareLedgerPdf(a: { firm: string; code: string; ledger: Le
   const range = a.from || a.to ? `${a.from ? dmy(a.from) : 'start'} to ${a.to ? dmy(a.to) : 'today'}` : 'All entries';
   const addr = [party.address1, party.address2, party.city1].filter(Boolean).join(', ');
   const side = (v: number) => (v ? inr(v) : '');
-  const rows = L.rows.map(r => `<tr><td>${dmy(r.date)}</td><td>${esc(a.typeName(r.type))}${r.type === '00' ? '' : ' ' + esc(r.vno)}${r.narration ? `<br><span class="m">${esc(r.narration)}</span>` : ''}</td>
+  const rows = L.rows.map(r => `<tr><td>${dmy(r.date)}</td><td>${esc(a.typeName(r.type))}${r.type === '00' ? '' : ' ' + esc(r.vno)}${r.bill_no ? ` &middot; Bill ${esc(r.bill_no)}` : ''}${r.narration ? `<br><span class="m">${esc(r.narration)}</span>` : ''}${r.remark ? `<br><span class="m">${esc(r.remark)}</span>` : ''}</td>
     <td class="r">${side(r.dr)}</td><td class="r">${side(r.cr)}</td><td class="r">${esc(drcr(r.bal))}</td></tr>`).join('');
   const opening = a.from ? `<tr><td></td><td><b>Opening balance</b></td><td></td><td></td><td class="r"><b>${esc(drcr(L.opening))}</b></td></tr>` : '';
   const html = `<html><head><meta charset="utf-8"><style>

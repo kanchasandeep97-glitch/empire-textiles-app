@@ -2,7 +2,7 @@
   "expo": {
     "name": "Empire Textiles",
     "slug": "empire-textiles",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
     "backgroundColor": "#F6F4EF",
@@ -14,7 +14,7 @@
       "adaptiveIcon": {
         "backgroundColor": "#0F5C5A"
       },
-      "versionCode": 2
+      "versionCode": 3
     },
     "web": {
       "bundler": "metro",
